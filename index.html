@@ -288,6 +288,9 @@ function renderSites(box){
 function dayKey(t){var d=new Date((t||Date.now())-5*36e5);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
 function ds(){return S.dstreak||(S.dstreak={n:0,last:"",upd:0});}
 function dtick(){var d=S.dstreak;if(!d||!d.n)return;if(d.last!==dayKey()&&d.last!==dayKey(Date.now()-864e5)){d.n=0;d.p=null;d.upd=Date.now();save();sched();}}
+function habSet(x,on){S.dhab=S.dhab||[];var t=dayKey(),id="dh-"+t+"-"+x.id,e=S.dhab.filter(function(h){return h.id===id;})[0];
+ if(e){e.off=on?0:1;e.n=x.t;e.upd=Date.now();}else if(on)S.dhab.push({id:id,d:t,k:x.id,n:x.t,off:0,upd:Date.now()});}
+function unionUpd(a,b){var m={};(a||[]).concat(b||[]).forEach(function(l){var o=m[l.id];if(!o||(l.upd||0)>(o.upd||0))m[l.id]=l;});return Object.keys(m).map(function(k){return m[k];});}
 function dlogSet(t,on,n){S.dlog=S.dlog||[];var id="dl-"+t,e=S.dlog.filter(function(x){return x.id===id;})[0];if(e){e.off=on?0:1;e.n=n;e.upd=Date.now();}else if(on)S.dlog.push({id:id,d:t,n:n,off:0,upd:Date.now()});}
 function evalDaily(rev){var d=ds(),t=dayKey(),L=S.daily||[],all=L.length>0&&L.every(function(i){return i.dd===t;});
  if(all&&d.last!==t){d.p={n:d.n||0,last:d.last,best:d.best||0};d.n=(d.n||0)+1;d.best=Math.max(d.best||0,d.n);d.last=t;d.upd=Date.now();dlogSet(t,true,L.length);}
@@ -298,7 +301,7 @@ function renderDaily(){var box=document.getElementById("daily");if(!box)return;d
   el("button",{type:"button","aria-label":"Tägliches Todo hinzufügen","aria-expanded":dOpen?"true":"false",onclick:function(){dOpen=!dOpen;if(dOpen)af="dl-new";render();}},[dOpen?"−":"+"])]));
  if(L.length){var ul=el("ul");
   L.forEach(function(x){var cb=el("input",{type:"checkbox","aria-label":x.t});cb.checked=x.dd===t;
-   cb.addEventListener("change",function(){x.dd=cb.checked?dayKey():"";x.upd=Date.now();evalDaily(!cb.checked);commit();});
+   cb.addEventListener("change",function(){x.dd=cb.checked?dayKey():"";x.upd=Date.now();habSet(x,cb.checked);evalDaily(!cb.checked);commit();});
    ul.appendChild(el("li",{class:x.dd===t?"dn":""},[cb,el("span",{},[x.t]),el("button",{type:"button",class:"x","aria-label":"Entfernen",onclick:function(){tomb(x.id);S.daily.splice(S.daily.indexOf(x),1);evalDaily(false);commit();}},["✕"])]));});
   box.appendChild(ul);}
  if(dOpen){var inp=el("input",{type:"text",placeholder:"Neues tägliches Todo, Enter",maxlength:"80","aria-label":"Neues tägliches Todo","data-k":"dl-new"});
@@ -486,7 +489,7 @@ function mergeList(a,b,del){var m={},out=[];b.forEach(function(x){m[x.id]=x;});
  b.forEach(function(y){if(m[y.id])out.push(y);});
  return out.filter(function(x){return !(del[x.id]&&del[x.id]>(x.upd||0));});}
 function mergeState(a,b){var d=Object.assign({},a.deleted||{});var bd=b.deleted||{};for(var k in bd)d[k]=Math.max(d[k]||0,bd[k]);
- return Object.assign({},b,a,{v:Math.max(a.v||1,b.v||1),deleted:d,items:fillIn(a.items,mergeList(a.items||[],b.items||[],d)),prints:fillIn(a.prints,mergeList(a.prints||[],b.prints||[],d)),daily:fillIn(a.daily,mergeList(a.daily||[],b.daily||[],d)),shop:fillIn(a.shop,mergeList(a.shop||[],b.shop||[],d)),sites:fillIn(a.sites,mergeList(a.sites||[],b.sites||[],d)),dlog:(function(){var m={};(a.dlog||[]).concat(b.dlog||[]).forEach(function(l){var o=m[l.id];if(!o||(l.upd||0)>(o.upd||0))m[l.id]=l;});return Object.keys(m).map(function(k){return m[k];});})(),dstreak:(((b.dstreak&&b.dstreak.upd)||0)>((a.dstreak&&a.dstreak.upd)||0))?b.dstreak:a.dstreak,log:(function(){var m={};(a.log||[]).concat(b.log||[]).forEach(function(l){m[l.id]=l;});return Object.keys(m).map(function(k){return m[k];});})()});}
+ return Object.assign({},b,a,{v:Math.max(a.v||1,b.v||1),deleted:d,items:fillIn(a.items,mergeList(a.items||[],b.items||[],d)),prints:fillIn(a.prints,mergeList(a.prints||[],b.prints||[],d)),daily:fillIn(a.daily,mergeList(a.daily||[],b.daily||[],d)),shop:fillIn(a.shop,mergeList(a.shop||[],b.shop||[],d)),sites:fillIn(a.sites,mergeList(a.sites||[],b.sites||[],d)),dlog:unionUpd(a.dlog,b.dlog),dhab:unionUpd(a.dhab,b.dhab),dstreak:(((b.dstreak&&b.dstreak.upd)||0)>((a.dstreak&&a.dstreak.upd)||0))?b.dstreak:a.dstreak,log:(function(){var m={};(a.log||[]).concat(b.log||[]).forEach(function(l){m[l.id]=l;});return Object.keys(m).map(function(k){return m[k];});})()});}
 function gf(url,o){o=o||{};o.headers=Object.assign({Authorization:"Bearer "+tok},o.headers||{});
  return fetch(url,o).then(function(r){if(r.status===401)tokExp=0;if(!r.ok)throw new Error("HTTP "+r.status);return r;});}
 var API="https://www.googleapis.com/";
