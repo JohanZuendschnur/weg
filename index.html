@@ -95,6 +95,7 @@ ul.roots{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .roots li.L0{border-left:5px solid var(--p0)}.roots li.L1{border-left:5px solid var(--p1)}.roots li.L2{border-left:5px solid var(--p2)}
 .st.q0 .bubble{border-color:var(--p0)}.st.q1 .bubble{border-color:var(--p1)}.st.q2 .bubble{border-color:var(--p2)}
 .st.done .icon{color:var(--ok)}
+.gr2{display:flex;align-items:center;justify-content:center;gap:2px}.fwd{font:inherit;font-size:.8rem;line-height:1;padding:3px 7px;min-width:0;border-radius:5px;background:transparent;border:1px solid var(--gold);color:var(--mute);cursor:pointer}.fwd:hover{color:var(--ink,inherit)}
 .grip{cursor:grab;touch-action:none;user-select:none;color:var(--mute);font-size:1.2rem;line-height:1.2;padding:2px 14px}
 .st.drag{position:relative;z-index:3;opacity:.85}.st.dt{box-shadow:-3px 0 0 var(--gold)}
 .stats{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0 14px}
@@ -406,7 +407,8 @@ function path(app){
   var b=el("button",{class:"bubble"+(sel===x.id?" sel":""),onclick:function(){sel=x.id;render();}},[(x.problem&&!dn?"! ":"")+x.t,c[1]?el("small",{},[c[0]+"/"+c[1]]):null,x.due&&!dn?el("small",{class:(new Date(x.due)<new Date()?"late":"")},["fällig "+fmtDue(x.due)]):null]);
   var gr=el("span",{class:"grip",title:"Ziehen zum Umsortieren"},["⠿"]);drag(gr,list,lane);
   var ic=el("div",{class:"icon"});ic.innerHTML=icon(x,st);
-  var s=el("div",{class:"st "+st+(x.problem&&!dn?" prob":"")},[gr,b,ic]);els[x.id]=s;lane.appendChild(s);});
+  var fw=(!dn&&cur&&cur.id!==x.id)?el("button",{type:"button",class:"fwd",title:"Als aktuelle Station nach vorn","aria-label":"Als aktuelle Station nach vorn",onclick:function(ev){ev.stopPropagation();var i=list.indexOf(x),c=list.indexOf(cur);if(i<0||c<0)return;list.splice(i,1);list.splice(list.indexOf(cur),0,x);sel=x.id;commit();}},["⇤"]):null;
+  var s=el("div",{class:"st "+st+(x.problem&&!dn?" prob":"")},[el("div",{class:"gr2"},[gr,fw]),b,ic]);els[x.id]=s;lane.appendChild(s);});
  var fl=el("div",{class:"flag"});
  fl.innerHTML='<svg viewBox="0 0 120 210" fill="none" stroke="currentColor" stroke-width="3"><line x1="30" y1="10" x2="30" y2="210"/><circle cx="30" cy="9" r="6" fill="currentColor"/><polygon points="30,24 100,24 82,52 100,80 30,80" fill="'+(all?"currentColor":"none")+'"/>'+(all?'<text x="58" y="62" font-size="30" font-weight="700" fill="var(--goldink)" stroke="none">W</text>':'')+'</svg>';
  lane.appendChild(fl);
