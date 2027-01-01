@@ -155,11 +155,225 @@ html.nosync #sync{color:#e03a3a;font-weight:700}
 #app>.shop{margin:14px 0 12px}
 .note{color:var(--mute);font-size:.8rem;margin-top:18px}
 @media (prefers-reduced-motion:reduce){.hero{transition:none}}
+/*LERN-CSS-START*/
+:root{--lr-bg:#e6ebec;--lr-card:#f5f8f8;--lr-card2:#dbe3e4;--lr-ink:#24313a;--lr-mute:#5d6e76;--lr-line:#c3cfd2;--lr-tq:#84cdc6;--lr-tq2:#3f9a93;--lr-tqbg:#d3ecea;--lr-tqi:#28706b;--lr-ontq:#0f2a28;--lr-ye:#f2e3a2;--lr-ye2:#b99a2c;--lr-yebg:#faf1cb;--lr-yei:#7a6513;--lr-onye:#3a3208;--lr-bad:#b4584f;--lr-badbg:#f3dcd8;--lr-hatch:rgba(93,110,118,.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lr-bg:#1d2528;--lr-card:#283337;--lr-card2:#33424a;--lr-ink:#e4eced;--lr-mute:#9fb1b7;--lr-line:#41545b;--lr-tq:#5fb8b0;--lr-tq2:#7fd0c8;--lr-tqbg:#25484a;--lr-tqi:#8fd8d1;--lr-ontq:#0c2321;--lr-ye:#d9c873;--lr-ye2:#e5cf6a;--lr-yebg:#4a4424;--lr-yei:#ecd87d;--lr-onye:#2c2606;--lr-bad:#e09088;--lr-badbg:#4a2f2d;--lr-hatch:rgba(159,177,183,.3)}}
+:root[data-theme="dark"]{--lr-bg:#1d2528;--lr-card:#283337;--lr-card2:#33424a;--lr-ink:#e4eced;--lr-mute:#9fb1b7;--lr-line:#41545b;--lr-tq:#5fb8b0;--lr-tq2:#7fd0c8;--lr-tqbg:#25484a;--lr-tqi:#8fd8d1;--lr-ontq:#0c2321;--lr-ye:#d9c873;--lr-ye2:#e5cf6a;--lr-yebg:#4a4424;--lr-yei:#ecd87d;--lr-onye:#2c2606;--lr-bad:#e09088;--lr-badbg:#4a2f2d;--lr-hatch:rgba(159,177,183,.3)}
+body.lern-open{background-color:var(--lr-bg);background-image:none}
+body.lern-open #lernbtn{background:var(--lr-tqbg);border-color:var(--lr-tq2)}
+@media (max-width:1199px){body.lern-open .side{display:none}}
+.lr,.lrc{color:var(--lr-ink)}
+.lr *{box-sizing:border-box}
+.lr button{font:inherit;color:var(--lr-ink);background:var(--lr-card);border:1px solid var(--lr-line)}
+.lr button:hover:not(:disabled){border-color:var(--lr-tq2)}
+.lr button:focus-visible,.lrc button:focus-visible,.lr-dc:focus-visible,.lr-mc:focus-visible{outline:3px solid var(--lr-ye2);outline-offset:2px}
+.lr-mute{color:var(--lr-mute)}
+.lr-svg{display:inline-block;line-height:0}
+.lr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 2px}
+.lr-back{padding:8px 12px;border-radius:10px;min-height:40px}
+.lr-phase{display:flex;align-items:center;gap:10px;font-weight:600}
+.lr-sw{position:relative;width:54px;height:30px;padding:0;border-radius:999px;border:2px solid var(--lr-line);background:var(--lr-card2);flex:none}
+.lr-knob{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--lr-mute);transition:transform .18s,background .18s}
+.lr-sw.on{background:var(--lr-tq);border-color:var(--lr-tq2)}
+.lr-sw.on .lr-knob{transform:translateX(24px);background:var(--lr-ye);box-shadow:0 0 0 2px var(--lr-ye2)}
+.lr-h1{font-size:1.9rem;margin:10px 0 0;font-weight:700;letter-spacing:.3px}
+.lr-sub{margin:0 0 12px;color:var(--lr-mute);font-size:.9rem}
+.lr-demo{background:var(--lr-yebg);border:1px solid var(--lr-ye2);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:.88rem}
+.lr-demo code{background:var(--lr-card);padding:0 5px;border-radius:4px}
+.lr-tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 0;margin:0 0 10px;background:var(--lr-bg)}
+.lr .lr-tab{padding:10px 2px;min-height:44px;border-radius:12px;font-weight:600;font-size:.92rem;text-align:center}
+.lr .lr-tab.on{background:var(--lr-tq);border-color:var(--lr-tq2);color:var(--lr-ontq)}
+.lr-card{background:var(--lr-card);border:1px solid var(--lr-line);border-radius:14px;padding:14px;margin:0 0 12px}
+.lr-card h2{font-size:1.05rem;margin:0 0 8px}
+.lr-nav{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.lr .lr-nb{width:44px;height:44px;padding:0;border-radius:12px;font-size:1.5rem;line-height:1;flex:none}
+.lr-nt{flex:1;display:flex;flex-direction:column;min-width:0;text-align:center}
+.lr-nt strong{font-size:1.05rem}
+.lr .lr-pill{padding:7px 14px;border-radius:999px;background:var(--lr-yebg);border-color:var(--lr-ye2);font-weight:600;flex:none}
+.lr-sumh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.lr-big{font-size:2rem;font-weight:700;line-height:1.1}
+.lr-mm{display:grid;grid-template-columns:auto auto;gap:0 20px;text-align:right}
+.lr-lbl{display:block;font-size:.74rem;color:var(--lr-mute);text-transform:uppercase;letter-spacing:.5px}
+.lr-mm strong,.lr-wsum strong{font-size:1.15rem}
+.lr-dbar{position:relative;height:24px;border-radius:12px;overflow:hidden;background:var(--lr-card2);margin:14px 0 8px}
+.lr-fp{position:absolute;top:0;bottom:0;left:0;background:var(--lr-tq);transition:width .5s}
+.lr-fk{position:absolute;top:0;bottom:0;background:var(--lr-ye);transition:width .5s,left .5s}
+.lr-tick{position:absolute;top:0;bottom:0;width:3px;margin-left:-2px;background:var(--lr-ink);opacity:.55}
+.lr-tick.tmax{background:var(--lr-ye2);opacity:1}
+.lr-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;color:var(--lr-mute)}
+.lr-leg i,.lr-tlleg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.lr-lp{background:var(--lr-tq)}.lr-lk{background:var(--lr-ye)}
+.lr-lt1,.lr-lt2{width:3px!important;border-radius:1px!important}.lr-lt1{background:var(--lr-ink);opacity:.55}.lr-lt2{background:var(--lr-ye2)}
+.lr-st{margin:10px 0 0;font-weight:600}.lr-st.ok{color:var(--lr-tqi)}
+.lr-warn,.lr-note{border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:.92rem}
+.lr-warn{background:var(--lr-yebg);border-left:6px solid var(--lr-ye2)}
+.lr-note{background:var(--lr-card2);background-image:repeating-linear-gradient(135deg,transparent 0 6px,var(--lr-hatch) 6px 8px);border:1px solid var(--lr-line)}
+.lr-exam{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--lr-yebg);border:1px solid var(--lr-ye2);border-left:8px solid var(--c,var(--lr-ye2));margin:0 0 12px}
+.lr-exam>div{display:flex;flex-direction:column}
+.lr-flag{display:inline-block;line-height:0;color:var(--lr-ink);flex:none}
+.lr-rs{border-color:var(--lr-ye2);background:var(--lr-yebg)}
+.lr-rsh{display:flex;flex-direction:column;margin-bottom:4px}
+p.lr-more{margin:8px 0 0;font-size:.84rem}
+.lr-gh{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.lr-gt{display:flex;flex-direction:column;min-width:0;flex:1}
+.lr-gt strong{overflow-wrap:anywhere}.lr-gt .lr-mute{font-size:.82rem}
+.lr-gm{font-size:.82rem;color:var(--lr-mute);white-space:nowrap}
+.lr-pie{display:inline-block;line-height:0;flex:none}
+.lr-pt{fill:var(--lr-card2)}.lr-pk0{stroke:var(--lr-line)}.lr-pk1{stroke:var(--lr-ye2)}
+.lr-task{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid var(--lr-line);cursor:pointer;min-height:54px}
+.lr-cb{-webkit-appearance:none;appearance:none;flex:none;margin:0;width:28px;height:28px;border-radius:50%;border:2px solid var(--lr-tq2);background:transparent;cursor:pointer;position:relative}
+.lr-task.k .lr-cb{border-color:var(--lr-ye2)}
+.lr-cb:checked{background:var(--lr-tq)}
+.lr-task.k .lr-cb:checked{background:var(--lr-ye)}
+.lr-cb:checked::after{content:"";position:absolute;left:8px;top:3px;width:7px;height:13px;border:solid var(--lr-ontq);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.lr-task.k .lr-cb:checked::after{border-color:var(--lr-onye)}
+.lr-cb:focus-visible{outline:3px solid var(--lr-ye2);outline-offset:2px}
+.lr-tt{flex:1;min-width:0}
+.lr-t1{font-weight:600;overflow-wrap:anywhere}
+.lr-task.dn .lr-t1{text-decoration:line-through;color:var(--lr-mute);font-weight:400}
+.lr-task.dn{opacity:.78}
+.lr-t2{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:3px;font-size:.76rem}
+.lr-ty,.lr-kur,.lr-late,.lr-chip{display:inline-block;padding:0 8px;border-radius:999px;font-size:.74rem;line-height:1.7;font-weight:600}
+.lr-ty{background:var(--lr-card2)}
+.t-ue{background:var(--lr-tqbg);color:var(--lr-tqi)}
+.t-gr{background:var(--lr-card2)}
+.t-th{background:var(--lr-yebg);color:var(--lr-yei)}
+.t-wh{background:transparent;border:1px solid var(--lr-line);color:var(--lr-mute);line-height:1.5}
+.t-ak{background:var(--lr-tq);color:var(--lr-ontq)}
+.t-si{background:var(--lr-ye);color:var(--lr-onye)}
+.lr-kur{background:var(--lr-yebg);color:var(--lr-yei);border:1px solid var(--lr-ye2);line-height:1.5}
+.lr-late{background:var(--lr-yebg);color:var(--lr-yei)}
+.lr-ref{color:var(--lr-mute)}
+.lr-min{font-weight:600;white-space:nowrap;font-size:.9rem;color:var(--lr-mute)}
+.lr-fchip{display:inline-block;padding:0 9px;border-radius:999px;font-size:.74rem;line-height:1.7;font-weight:600;background:var(--lr-card2);border:1px solid var(--c,var(--lr-line));color:var(--lr-ink)}
+@supports (background:color-mix(in srgb,red 10%,blue)){.lr-fchip{background:color-mix(in srgb,var(--c) 34%,var(--lr-card))}}
+.lr-empty{text-align:center;color:var(--lr-mute);padding:26px 14px}
+.lr-sa .lr-mute{margin:0 0 6px;font-size:.88rem}
+.lr-sar{padding:8px 0;border-top:1px solid var(--lr-line)}
+.lr-sahead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.lr-dot{width:12px;height:12px;border-radius:50%;flex:none}
+.lr-sal{margin-left:auto;font-size:.8rem}
+.lr-faces{display:flex;gap:6px;flex-wrap:wrap}
+.lr .lr-face{width:48px;height:48px;padding:0;border-radius:50%;border:2px solid transparent;background:transparent;display:grid;place-items:center;opacity:.7}
+.lr .lr-face:hover{opacity:1}
+.lr .lr-face.on{opacity:1;border-color:var(--lr-ye2);background:var(--lr-yebg)}
+.lr-ta{width:100%;margin-top:10px;padding:8px 10px;border:1px solid var(--lr-line);border-radius:10px;background:var(--lr-card);color:var(--lr-ink);font:inherit;font-size:.9rem;resize:vertical}
+.lr-wsum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lr-stack{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:var(--lr-card2)}
+.lr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lr-chip{background:var(--lr-card2);color:var(--lr-ink);font-weight:500}.lr-chip.warn{background:var(--lr-yebg);color:var(--lr-yei);border:1px solid var(--lr-ye2);font-weight:600}
+.lr-week{display:grid;grid-template-columns:1fr;gap:8px}
+.lr-dc{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:center;background:var(--lr-card);border:1px solid var(--lr-line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.lr-dc.past{opacity:.86}
+.lr-dc.tdy{border-color:var(--lr-tq2);box-shadow:0 0 0 2px var(--lr-tq)}
+.lr-dc.ex{background:var(--lr-yebg);border-color:var(--lr-ye2)}
+.lr-dc.blk{background-image:repeating-linear-gradient(135deg,transparent 0 7px,var(--lr-hatch) 7px 9px)}
+.lr-dh{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.lr-okc{color:var(--lr-tqi);font-weight:700;font-size:.85rem}
+.lr-open{font-size:.72rem;background:var(--lr-yebg);color:var(--lr-yei);border:1px solid var(--lr-ye2);border-radius:999px;padding:0 7px}
+.lr-tg{font-size:.72rem;background:var(--lr-tq);color:var(--lr-ontq);border-radius:999px;padding:0 8px;font-weight:700}
+.lr-dbody{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.lr-dex{display:flex;align-items:center;gap:6px;width:100%;font-weight:700;font-size:.82rem}
+.lr-dbk{width:100%;font-size:.76rem;color:var(--lr-mute)}
+.lr-dfr{flex:1 1 86px;min-width:86px;border-left:4px solid var(--c);padding-left:7px}
+.lr-dft{display:flex;justify-content:space-between;gap:6px;font-size:.8rem}
+.lr-dft span{color:var(--lr-mute)}
+.lr-mini{height:6px;border-radius:3px;background:var(--lr-card2);overflow:hidden;margin-top:3px}
+.lr-mini>div{height:100%;min-width:0}
+.lr-dfree{font-size:.8rem}
+.lr-dfoot{display:flex;flex-direction:column;align-items:flex-end;font-size:.76rem;color:var(--lr-mute);white-space:nowrap}
+@media (min-width:820px){
+ .lr-week{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+ .lr-dc{display:flex;flex-direction:column;align-items:stretch;padding:10px 8px;min-height:190px}
+ .lr-dh{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ .lr-dbody{flex-direction:column;flex:1;flex-wrap:nowrap}
+ .lr-dfr{flex:none;min-width:0}
+ .lr-dfoot{flex-direction:column;align-items:flex-start}
+}
+.lr-mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.lr-mw{text-align:center;font-size:.76rem;color:var(--lr-mute);font-weight:600;padding:2px 0}
+.lr-mc{position:relative;min-height:62px;border-radius:9px;background:var(--lr-card2);padding:4px 4px 3px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:3px}
+.lr-mc.out{opacity:.4}
+.lr-mc.tdy{outline:3px solid var(--lr-tq2);outline-offset:-1px;background:var(--lr-tqbg)}
+.lr-mc.ex{background:var(--lr-yebg);box-shadow:inset 0 0 0 2px var(--lr-ye2)}
+.lr-mc.blk{background-image:repeating-linear-gradient(135deg,transparent 0 6px,var(--lr-hatch) 6px 8px)}
+.lr-mn{font-weight:700;font-size:.86rem;line-height:1}
+.lr-mfl{position:absolute;top:3px;right:3px;line-height:0;color:var(--lr-ink)}
+.lr-dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto}
+.lr-dt{width:10px;height:10px;border-radius:50%;display:inline-block}
+.lr-dt.miss{box-shadow:0 0 0 2px var(--lr-ye2)}
+.lr-mok{position:absolute;right:4px;bottom:1px;font-size:.76rem;font-weight:700;color:var(--lr-tqi)}
+.lr-mex{font-size:.68rem;font-weight:700;line-height:1;color:var(--lr-ink)!important}
+.lr-mcard{padding:10px}
+.lr-bl{font-size:.8rem;margin-top:8px}
+.lr-hatch{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:6px;background:var(--lr-card2) repeating-linear-gradient(135deg,transparent 0 3px,var(--lr-hatch) 3px 5px)}
+.lr-ovt{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.lr-ovi{display:flex;flex-direction:column}
+.lr-bar{position:relative;height:18px;border-radius:9px;overflow:hidden;background:var(--lr-card2);border:1px solid var(--lr-line)}
+.lr-bf{height:100%;background:var(--lr-tq);transition:width .6s}
+.lr-bs{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--lr-ye2)}
+.lr-ovr{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.86rem;margin-top:8px}
+.lr-rue{color:var(--lr-yei);background:var(--lr-yebg);padding:0 8px;border-radius:999px;font-weight:700}
+.lr-tl{position:relative;display:grid;gap:7px;margin-top:6px}
+.lr-tlrow{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center}
+.lr-tlt{position:relative;height:24px;background:var(--lr-card2);border-radius:6px}
+.lr-tlax .lr-tlt{background:none;height:14px}
+.lr-tlk{position:absolute;top:0;font-size:.64rem;color:var(--lr-mute);transform:translateX(-50%);white-space:nowrap}
+.lr-tlw{position:absolute;top:0;bottom:0;opacity:.26;border-radius:4px}
+.lr-tlp{position:absolute;top:7px;height:10px;opacity:.38;border-radius:3px}
+.lr-tlpd{position:absolute;top:7px;height:10px;border-radius:3px}
+.lr-tlbuf{position:absolute;top:7px;height:10px;background:repeating-linear-gradient(135deg,transparent 0 3px,var(--lr-hatch) 3px 5px)}
+.lr-tlb{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,transparent 0 3px,var(--lr-ye2) 3px 5px);opacity:.5}
+.lr-tlf{position:absolute;top:3px;transform:translateX(-3px);line-height:0;filter:drop-shadow(0 0 1px var(--lr-card))}
+.lr-tln{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--lr-ye2);pointer-events:none}
+.lr-tlleg{font-size:.78rem;margin-top:10px;line-height:1.9}
+.lr-tlw2{background:var(--lr-tq);opacity:.4}.lr-tlp2{background:var(--lr-tq2)}.lr-tlbuf2{background:var(--lr-card2) repeating-linear-gradient(135deg,transparent 0 3px,var(--lr-hatch) 3px 5px)}
+.lr-fg{display:grid;grid-template-columns:1fr;gap:12px}
+.lr-fg .lr-card{margin:0}
+@media (min-width:820px){.lr-fg{grid-template-columns:1fr 1fr}}
+.lr-fct{display:flex;gap:14px;align-items:center}
+.lr-fci{display:flex;flex-direction:column;min-width:0;gap:1px;font-size:.86rem}
+.lr-fcn{font-size:1.08rem;overflow-wrap:anywhere}
+.lr-big2{font-size:1.5rem;font-weight:700;line-height:1.3}
+.lr-tys{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px 12px;margin-top:12px}
+.lr-tyl{display:flex;justify-content:space-between;font-size:.78rem}
+.lr-tyl span{color:var(--lr-mute)}
+.lr-sarow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:.82rem}
+.lr-sarow .lr-lbl{width:100%}
+.lr-spark{display:inline-block;line-height:0;margin-left:auto}
+.lr .lr-more{margin-top:12px;width:100%;padding:9px 12px;border-radius:10px;font-size:.88rem}
+.lr-all{margin-top:6px}
+.lr-dsep{margin-top:10px;font-size:.78rem;font-weight:700;color:var(--lr-mute);text-transform:uppercase;letter-spacing:.4px}
+.lr-row2{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.lr-p0{margin:4px 0 0;font-size:.9rem}
+.lr-bad{border-color:var(--lr-bad);background:var(--lr-badbg)}
+.lr-ul{margin:8px 0 0;padding-left:20px;font-size:.88rem}
+.lr-pend{border:2px solid var(--lr-tq2);background:var(--lr-tqbg)}
+.lr-badt{color:var(--lr-bad);font-weight:700}
+.lr-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lr-btns.v{flex-direction:column;align-items:stretch}
+.lr .lr-btn{padding:11px 14px;min-height:46px;border-radius:12px;text-align:center;font-weight:600}
+.lr .lr-btn.pri{background:var(--lr-tq);border-color:var(--lr-tq2);color:var(--lr-ontq);font-weight:700}
+.lr .lr-btn.dng{color:var(--lr-bad);border-color:var(--lr-bad)}
+.lr-kv{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid var(--lr-line);font-size:.9rem}
+.lr-kv span:last-child{text-align:right;overflow-wrap:anywhere}
+.lr-warnl{margin:8px 0 0;font-size:.85rem;color:var(--lr-yei);background:var(--lr-yebg);border-radius:8px;padding:6px 10px}
+.lrc{background:var(--lr-card);border:1px solid var(--lr-tq2);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.lrc-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.lr-tag{font-size:.72rem;background:var(--lr-yebg);color:var(--lr-yei);border:1px solid var(--lr-ye2);border-radius:999px;padding:0 8px;font-weight:700}
+.lrc-n{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:.9rem;font-weight:600}
+.lrc-l{font-size:.86rem;margin-top:3px}
+.lrc-r{color:var(--lr-yei);background:var(--lr-yebg);border-radius:8px;padding:2px 8px;font-weight:600;align-self:flex-start;display:inline-block}
+.lrc-a{color:var(--lr-tqi);font-weight:600}
+.lrc .lrc-go{display:block;width:100%;margin-top:12px;padding:14px;min-height:50px;border-radius:12px;font-weight:700;font-size:1.05rem;background:var(--lr-tq);border:2px solid var(--lr-tq2);color:var(--lr-ontq)}
+.lrc .lrc-go:hover:not(:disabled){border-color:var(--lr-ye2)}
+@media (prefers-reduced-motion:reduce){.lr-knob,.lr-bf,.lr-fp,.lr-fk{transition:none}}
+/*LERN-CSS-END*/
 </style>
 </head>
 <body>
 <main>
-<div class="bar"><button id="syncbtn" class="primary">Sync</button><span id="sync" class="meta">Nicht verbunden</span><button id="exp">Export</button><button id="imp">Import</button><button id="conbtn">Server</button><span id="upd"></span><input type="file" id="file" accept=".json,application/json" hidden></div>
+<div class="bar"><button id="syncbtn" class="primary">Sync</button><span id="sync" class="meta">Nicht verbunden</span><button id="exp">Export</button><button id="imp">Import</button><button id="conbtn">Server</button><button id="lernbtn" type="button" title="Lernbereich für die Klausurenphase">Lernen</button><span id="upd"></span><input type="file" id="file" accept=".json,application/json" hidden></div>
 <div class="side"><aside class="today" aria-label="Termine heute"><h2>Heute</h2><div id="ev" class="meta">Mit Sync anmelden, um die Termine zu sehen.</div></aside><aside class="daily" id="daily" aria-label="Tägliche Todos"></aside><aside class="daily shop" id="shop" aria-label="Einkaufsliste"></aside></div>
 <div id="reauth"></div>
 <div id="conn"></div>
@@ -167,6 +381,9 @@ html.nosync #sync{color:#e03a3a;font-weight:700}
 <div id="app"></div>
 <p class="note">Daten liegen lokal im Browser und werden per Sync in deinem Google-Drive-App-Ordner abgeglichen. Backup über Export.</p>
 </main>
+<!--LERN-DEMO-START-->
+<script type="application/json" id="lern-demo">{"format":"weg-lernplan","v":1,"id":"demo","created":"2027-01-08","title":"Beispielplan (erfundene Daten)","from":"2027-01-11","to":"2027-02-24","params":{"dayMax":420,"avgMax":360,"puffer":3,"fenster":21,"maxFaecher":2,"rueckHinweis":360,"ruhetage":["So"],"pflichtAnteil":0.825},"subjects":[{"id":"demo-rt","name":"Regelungstechnik","kurz":"RT","c":0,"exam":"2027-02-09","examTime":"09:00","examDur":120,"w":4,"pflichtBis":"2027-02-05","fenster":"2027-01-19"},{"id":"demo-ea","name":"Elektrische Antriebe","kurz":"EA","c":1,"exam":"2027-02-12","examTime":"14:00","examDur":120,"w":3,"pflichtBis":"2027-02-08","fenster":"2027-01-22"},{"id":"demo-sm","name":"Strömungsmechanik","kurz":"SM","c":2,"exam":"2027-02-16","examTime":"09:00","examDur":150,"w":3,"pflichtBis":"2027-02-12","fenster":"2027-01-26"},{"id":"demo-md","name":"Maschinendynamik","kurz":"MD","c":3,"exam":"2027-02-19","examTime":"09:00","examDur":120,"w":2,"pflichtBis":"2027-02-15","fenster":"2027-01-29"},{"id":"demo-dt","name":"Digitaltechnik","kurz":"DT","c":4,"exam":"2027-02-24","examTime":"11:00","examDur":90,"w":2,"pflichtBis":"2027-02-20","fenster":"2027-02-03"}],"blocks":[{"from":"2027-01-18","to":"2027-01-19","f":0.5,"label":"Praktikumstermine"},{"from":"2027-01-23","to":"2027-01-23","f":0.0,"label":"Geburtstag Familie"},{"from":"2027-01-27","to":"2027-01-27","f":0.5,"label":"Arbeitstermin"},{"from":"2027-02-05","to":"2027-02-06","f":0.4,"label":"Wochenendtrip"}],"warnings":[],"tasks":[{"id":"demo-rt-ue-01","f":"demo-rt","k":"P","ty":"ue","m":60,"t":"Übung Blatt 1: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-11"},{"id":"demo-rt-gr-01","f":"demo-rt","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Übertragungsfunktion und Blockschaltbild","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-11"},{"id":"demo-rt-ue-02","f":"demo-rt","k":"P","ty":"ue","m":60,"t":"Übung Blatt 2: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-11"},{"id":"demo-rt-gr-02","f":"demo-rt","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Stabilität (Hurwitz, Nyquist)","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-11"},{"id":"demo-rt-kv-01","f":"demo-rt","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 1–2, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-01-11"},{"id":"demo-sm-ue-01","f":"demo-sm","k":"P","ty":"ue","m":60,"t":"Übung Blatt 1: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-11"},{"id":"demo-sm-gr-01","f":"demo-sm","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Bernoulli-Gleichung","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-11"},{"id":"demo-sm-ue-02","f":"demo-sm","k":"P","ty":"ue","m":60,"t":"Übung Blatt 2: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-11"},{"id":"demo-rt-th-01","f":"demo-rt","k":"P","ty":"th","m":75,"t":"Schwieriger Themenblock: Wurzelortskurve konstruieren","r":"Gezielt nacharbeiten, danach 2 Aufgaben dazu rechnen","d":"2027-01-12"},{"id":"demo-rt-ue-03","f":"demo-rt","k":"P","ty":"ue","m":60,"t":"Übung Blatt 3: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-12"},{"id":"demo-rt-ue-04","f":"demo-rt","k":"P","ty":"ue","m":60,"t":"Übung Blatt 4: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-12"},{"id":"demo-rt-gr-03","f":"demo-rt","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Wurzelortskurve","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-12"},{"id":"demo-rt-kv-02","f":"demo-rt","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 3–4, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-01-12"},{"id":"demo-rt-ke-01","f":"demo-rt","k":"K","ty":"gr","m":30,"t":"Erklären üben: Übertragungsfunktion… und Stabilität (Hurwitz…","r":"Laut erklären, danach 3 Kontrollfragen","d":"2027-01-12"},{"id":"demo-ea-ue-01","f":"demo-ea","k":"P","ty":"ue","m":60,"t":"Übung Blatt 1: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-12"},{"id":"demo-ea-gr-01","f":"demo-ea","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Gleichstrommaschine","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-12"},{"id":"demo-rt-wh-ue-02","f":"demo-rt","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Übung Blatt 1, Übertragungsfunktion und…, Übung Blatt 2","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-13"},{"id":"demo-rt-ue-05","f":"demo-rt","k":"P","ty":"ue","m":60,"t":"Übung Blatt 5: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-13"},{"id":"demo-rt-th-02","f":"demo-rt","k":"P","ty":"th","m":75,"t":"Schwieriger Themenblock: Zustandsregler-Entwurf","r":"Gezielt nacharbeiten, danach 2 Aufgaben dazu rechnen","d":"2027-01-13"},{"id":"demo-rt-gr-04","f":"demo-rt","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: PID-Entwurf","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-13"},{"id":"demo-rt-ke-02","f":"demo-rt","k":"K","ty":"gr","m":30,"t":"Erklären üben: Wurzelortskurve und PID-Entwurf","r":"Laut erklären, danach 3 Kontrollfragen","d":"2027-01-13"},{"id":"demo-sm-wh-ue-02","f":"demo-sm","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Übung Blatt 1, Bernoulli-Gleichung, Übung Blatt 2","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-13"},{"id":"demo-sm-gr-02","f":"demo-sm","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Kontinuität und Impulssatz","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-13"},{"id":"demo-sm-ue-03","f":"demo-sm","k":"P","ty":"ue","m":60,"t":"Übung Blatt 3: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-13"},{"id":"demo-sm-kv-01","f":"demo-sm","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 1–2, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-01-13"},{"id":"demo-rt-wh-ue-03","f":"demo-rt","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Stabilität (Hurwitz, Nyquist), Wurzelortskurve konstruieren, Übung Blatt 3","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-14"},{"id":"demo-rt-ue-06","f":"demo-rt","k":"P","ty":"ue","m":60,"t":"Übung Blatt 6: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-14"},{"id":"demo-rt-gr-05","f":"demo-rt","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Frequenzgang und Bode","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-14"},{"id":"demo-rt-ue-07","f":"demo-rt","k":"P","ty":"ue","m":60,"t":"Übung Blatt 7: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-14"},{"id":"demo-rt-ak-01a","f":"demo-rt","k":"P","ty":"ak","m":60,"t":"Altklausur SS 22: Aufgaben 1–3","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-14"},{"id":"demo-rt-kv-03","f":"demo-rt","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 5–6, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-01-14"},{"id":"demo-rt-ke-03","f":"demo-rt","k":"K","ty":"gr","m":30,"t":"Erklären üben: Frequenzgang und Bode","r":"Laut erklären, danach 3 Kontrollfragen","d":"2027-01-14"},{"id":"demo-ea-ue-02","f":"demo-ea","k":"P","ty":"ue","m":60,"t":"Übung Blatt 2: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-14"},{"id":"demo-ea-gr-02","f":"demo-ea","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Asynchronmaschine und Ersatzschaltbild","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-14"},{"id":"demo-ea-th-01","f":"demo-ea","k":"P","ty":"th","m":75,"t":"Schwieriger Themenblock: Raumzeiger-Transformation","r":"Gezielt nacharbeiten, danach 2 Aufgaben dazu rechnen","d":"2027-01-15"},{"id":"demo-ea-ue-03","f":"demo-ea","k":"P","ty":"ue","m":60,"t":"Übung Blatt 3: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-15"},{"id":"demo-ea-gr-03","f":"demo-ea","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Raumzeiger","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-15"},{"id":"demo-ea-kv-01","f":"demo-ea","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 1–2, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-01-15"},{"id":"demo-rt-wh-ue-05","f":"demo-rt","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Übung Blatt 4, Wurzelortskurve, Übung Blatt 5","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-15"},{"id":"demo-rt-ak-01b","f":"demo-rt","k":"P","ty":"ak","m":60,"t":"Altklausur SS 22: Aufgaben 4–6","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-15"},{"id":"demo-rt-ak-02a","f":"demo-rt","k":"P","ty":"ak","m":60,"t":"Altklausur WS 22/23: Aufgaben 1–3","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-15"},{"id":"demo-rt-kv-04","f":"demo-rt","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 7, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-01-15"},{"id":"demo-ea-wh-ue-02","f":"demo-ea","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Übung Blatt 1, Gleichstrommaschine, Übung Blatt 2","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-16"},{"id":"demo-ea-ue-04","f":"demo-ea","k":"P","ty":"ue","m":60,"t":"Übung Blatt 4: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-16"},{"id":"demo-ea-th-02","f":"demo-ea","k":"P","ty":"th","m":75,"t":"Schwieriger Themenblock: Feldorientierte Regelung","r":"Gezielt nacharbeiten, danach 2 Aufgaben dazu rechnen","d":"2027-01-16"},{"id":"demo-ea-kv-02","f":"demo-ea","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 3–4, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-01-16"},{"id":"demo-rt-wh-ue-06","f":"demo-rt","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Zustandsregler-Entwurf, PID-Entwurf, Übung Blatt 6","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-16"},{"id":"demo-rt-ak-02b","f":"demo-rt","k":"P","ty":"ak","m":60,"t":"Altklausur WS 22/23: Aufgaben 4–6","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-16"},{"id":"demo-ea-wh-ue-03","f":"demo-ea","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Asynchronmaschine und…, Raumzeiger-Transformation, Übung Blatt 3","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-18"},{"id":"demo-ea-wh-th-02","f":"demo-ea","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Raumzeiger, Übung Blatt 4, Feldorientierte Regelung","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-18"},{"id":"demo-ea-gr-04","f":"demo-ea","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Feldorientierte Regelung","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-18"},{"id":"demo-ea-ke-01","f":"demo-ea","k":"K","ty":"gr","m":30,"t":"Erklären üben: Gleichstrommaschine und Asynchronmaschine und…","r":"Laut erklären, danach 3 Kontrollfragen","d":"2027-01-18"},{"id":"demo-sm-th-01","f":"demo-sm","k":"P","ty":"th","m":75,"t":"Schwieriger Themenblock: Impulssatz an Kontrollvolumen","r":"Gezielt nacharbeiten, danach 2 Aufgaben dazu rechnen","d":"2027-01-18"},{"id":"demo-sm-gr-03","f":"demo-sm","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Rohrströmung und Druckverlust","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-19"},{"id":"demo-sm-ue-04","f":"demo-sm","k":"P","ty":"ue","m":60,"t":"Übung Blatt 4: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-19"},{"id":"demo-sm-kv-02","f":"demo-sm","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 3–4, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-01-19"},{"id":"demo-rt-ak-03a","f":"demo-rt","k":"P","ty":"ak","m":60,"t":"Altklausur SS 23: Aufgaben 1–3","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-19"},{"id":"demo-sm-wh-th-01","f":"demo-sm","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Kontinuität und Impulssatz, Übung Blatt 3, Impulssatz an Kontrollvolumen","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-20"},{"id":"demo-sm-ue-05","f":"demo-sm","k":"P","ty":"ue","m":60,"t":"Übung Blatt 5: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-20"},{"id":"demo-sm-gr-04","f":"demo-sm","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Grenzschicht","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-20"},{"id":"demo-sm-th-02","f":"demo-sm","k":"P","ty":"th","m":75,"t":"Schwieriger Themenblock: Grenzschichtdicke","r":"Gezielt nacharbeiten, danach 2 Aufgaben dazu rechnen","d":"2027-01-20"},{"id":"demo-sm-ue-06","f":"demo-sm","k":"P","ty":"ue","m":60,"t":"Übung Blatt 6: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-20"},{"id":"demo-sm-gr-05","f":"demo-sm","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Kompressible Strömung","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-20"},{"id":"demo-sm-kv-03","f":"demo-sm","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 5–6, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-01-20"},{"id":"demo-rt-ak-03b","f":"demo-rt","k":"P","ty":"ak","m":60,"t":"Altklausur SS 23: Aufgaben 4–6","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-20"},{"id":"demo-sm-ue-07","f":"demo-sm","k":"P","ty":"ue","m":60,"t":"Übung Blatt 7: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-21"},{"id":"demo-sm-gr-06","f":"demo-sm","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Dimensionsanalyse","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-21"},{"id":"demo-sm-ue-08","f":"demo-sm","k":"P","ty":"ue","m":60,"t":"Übung Blatt 8: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-21"},{"id":"demo-sm-ak-01a","f":"demo-sm","k":"P","ty":"ak","m":60,"t":"Altklausur WS 21/22: Aufgaben 1–3","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-21"},{"id":"demo-sm-ak-01b","f":"demo-sm","k":"P","ty":"ak","m":60,"t":"Altklausur WS 21/22: Aufgaben 4–6","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-21"},{"id":"demo-sm-ak-02a","f":"demo-sm","k":"P","ty":"ak","m":60,"t":"Altklausur SS 22: Aufgaben 1–3","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-21"},{"id":"demo-sm-kv-04","f":"demo-sm","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 7–8, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-01-21"},{"id":"demo-sm-ke-01","f":"demo-sm","k":"K","ty":"gr","m":30,"t":"Erklären üben: Bernoulli-Gleichung und Kontinuität und…","r":"Laut erklären, danach 3 Kontrollfragen","d":"2027-01-21"},{"id":"demo-ea-ue-05","f":"demo-ea","k":"P","ty":"ue","m":60,"t":"Übung Blatt 5: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-22"},{"id":"demo-ea-gr-05","f":"demo-ea","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Umrichter und PWM","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-22"},{"id":"demo-ea-ue-06","f":"demo-ea","k":"P","ty":"ue","m":60,"t":"Übung Blatt 6: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-22"},{"id":"demo-ea-ak-01a","f":"demo-ea","k":"P","ty":"ak","m":60,"t":"Altklausur SS 22: Aufgaben 1–3","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-22"},{"id":"demo-ea-ak-01b","f":"demo-ea","k":"P","ty":"ak","m":60,"t":"Altklausur SS 22: Aufgaben 4–6","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-22"},{"id":"demo-ea-ak-02a","f":"demo-ea","k":"P","ty":"ak","m":60,"t":"Altklausur WS 22/23: Aufgaben 1–3","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-22"},{"id":"demo-ea-kv-03","f":"demo-ea","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 5–6, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-01-22"},{"id":"demo-ea-ke-02","f":"demo-ea","k":"K","ty":"gr","m":30,"t":"Erklären üben: Raumzeiger und Feldorientierte Regelung","r":"Laut erklären, danach 3 Kontrollfragen","d":"2027-01-22"},{"id":"demo-ea-wh-gr-05","f":"demo-ea","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Feldorientierte Regelung, Übung Blatt 5, Umrichter und PWM","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-25"},{"id":"demo-ea-ak-02b","f":"demo-ea","k":"P","ty":"ak","m":60,"t":"Altklausur WS 22/23: Aufgaben 4–6","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-25"},{"id":"demo-ea-si-01","f":"demo-ea","k":"P","ty":"si","m":165,"t":"Klausursimulation: Altklausur SS 23 komplett","r":"120 min Zeitlimit, danach auswerten","d":"2027-01-25"},{"id":"demo-ea-wh-si01","f":"demo-ea","k":"P","ty":"wh","m":45,"t":"Lücken aus Simulation 1 schließen","r":"Fehlerliste abarbeiten, Themen nachlesen","d":"2027-01-25"},{"id":"demo-ea-ke-03","f":"demo-ea","k":"K","ty":"gr","m":30,"t":"Erklären üben: Umrichter und PWM","r":"Laut erklären, danach 3 Kontrollfragen","d":"2027-01-25"},{"id":"demo-rt-kz-02","f":"demo-rt","k":"K","ty":"ue","m":90,"t":"Zusatzaufgaben: die schwersten Aufgaben der Übungen","r":"Nur was beim ersten Durchgang nicht sicher saß","d":"2027-01-25"},{"id":"demo-sm-wh-ue-05","f":"demo-sm","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Rohrströmung und Druckverlust, Übung Blatt 4, Übung Blatt 5","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-26"},{"id":"demo-sm-wh-ue-06","f":"demo-sm","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Grenzschicht, Grenzschichtdicke, Übung Blatt 6","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-26"},{"id":"demo-sm-wh-gr-06","f":"demo-sm","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Kompressible Strömung, Übung Blatt 7, Dimensionsanalyse","r":"Aus dem Kopf, Lücken markieren","d":"2027-01-26"},{"id":"demo-sm-ak-02b","f":"demo-sm","k":"P","ty":"ak","m":60,"t":"Altklausur SS 22: Aufgaben 4–6","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-26"},{"id":"demo-sm-ak-03a","f":"demo-sm","k":"P","ty":"ak","m":60,"t":"Altklausur WS 22/23: Aufgaben 1–3","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-26"},{"id":"demo-sm-ak-03b","f":"demo-sm","k":"P","ty":"ak","m":60,"t":"Altklausur WS 22/23: Aufgaben 4–6","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-26"},{"id":"demo-sm-ke-02","f":"demo-sm","k":"K","ty":"gr","m":30,"t":"Erklären üben: Rohrströmung und… und Grenzschicht","r":"Laut erklären, danach 3 Kontrollfragen","d":"2027-01-26"},{"id":"demo-sm-ke-03","f":"demo-sm","k":"K","ty":"gr","m":30,"t":"Erklären üben: Kompressible Strömung und Dimensionsanalyse","r":"Laut erklären, danach 3 Kontrollfragen","d":"2027-01-26"},{"id":"demo-rt-kz-01","f":"demo-rt","k":"K","ty":"ue","m":90,"t":"Zusatzaufgaben: die schwersten Aufgaben der Übungen","r":"Nur was beim ersten Durchgang nicht sicher saß","d":"2027-01-26"},{"id":"demo-rt-si-01","f":"demo-rt","k":"P","ty":"si","m":165,"t":"Klausursimulation: Altklausur WS 23/24 komplett","r":"120 min Zeitlimit, danach auswerten","d":"2027-01-27"},{"id":"demo-rt-wh-si01","f":"demo-rt","k":"P","ty":"wh","m":45,"t":"Lücken aus Simulation 1 schließen","r":"Fehlerliste abarbeiten, Themen nachlesen","d":"2027-01-28"},{"id":"demo-rt-si-02","f":"demo-rt","k":"P","ty":"si","m":165,"t":"Klausursimulation: Altklausur SS 24 komplett","r":"120 min Zeitlimit, danach auswerten","d":"2027-01-28"},{"id":"demo-rt-wh-si02","f":"demo-rt","k":"P","ty":"wh","m":45,"t":"Lücken aus Simulation 2 schließen","r":"Fehlerliste abarbeiten, Themen nachlesen","d":"2027-01-28"},{"id":"demo-md-ue-01","f":"demo-md","k":"P","ty":"ue","m":60,"t":"Übung Blatt 1: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-28"},{"id":"demo-md-gr-01","f":"demo-md","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Schwingungen mit einem Freiheitsgrad","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-28"},{"id":"demo-md-ue-02","f":"demo-md","k":"P","ty":"ue","m":60,"t":"Übung Blatt 2: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-29"},{"id":"demo-md-gr-02","f":"demo-md","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Mehrere Freiheitsgrade","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-29"},{"id":"demo-md-ue-03","f":"demo-md","k":"P","ty":"ue","m":60,"t":"Übung Blatt 3: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-29"},{"id":"demo-md-th-01","f":"demo-md","k":"P","ty":"th","m":75,"t":"Schwieriger Themenblock: Modalanalyse","r":"Gezielt nacharbeiten, danach 2 Aufgaben dazu rechnen","d":"2027-01-29"},{"id":"demo-md-ue-04","f":"demo-md","k":"P","ty":"ue","m":60,"t":"Übung Blatt 4: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-29"},{"id":"demo-md-gr-03","f":"demo-md","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Lagrange II","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-29"},{"id":"demo-md-kz-03","f":"demo-md","k":"K","ty":"ue","m":60,"t":"Schnelldurchlauf aller Übungsblätter","r":"Lösungswege überfliegen","d":"2027-01-29"},{"id":"demo-md-ue-05","f":"demo-md","k":"P","ty":"ue","m":60,"t":"Übung Blatt 5: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-30"},{"id":"demo-md-gr-04","f":"demo-md","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Unwucht und Rotordynamik","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-01-30"},{"id":"demo-md-ue-06","f":"demo-md","k":"P","ty":"ue","m":60,"t":"Übung Blatt 6: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-01-30"},{"id":"demo-md-ak-01a","f":"demo-md","k":"P","ty":"ak","m":60,"t":"Altklausur WS 22/23: Aufgaben 1–3","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-01-30"},{"id":"demo-rt-kz-03","f":"demo-rt","k":"K","ty":"ue","m":60,"t":"Schnelldurchlauf aller Übungsblätter","r":"Lösungswege überfliegen","d":"2027-01-30"},{"id":"demo-sm-si-01","f":"demo-sm","k":"P","ty":"si","m":195,"t":"Klausursimulation: Altklausur SS 23 komplett","r":"150 min Zeitlimit, danach auswerten","d":"2027-02-01"},{"id":"demo-sm-kz-02","f":"demo-sm","k":"K","ty":"ue","m":90,"t":"Zusatzaufgaben: die schwersten Aufgaben der Übungen","r":"Nur was beim ersten Durchgang nicht sicher saß","d":"2027-02-01"},{"id":"demo-md-wh-ue-02","f":"demo-md","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Übung Blatt 1, Schwingungen mit einem…, Übung Blatt 2","r":"Aus dem Kopf, Lücken markieren","d":"2027-02-01"},{"id":"demo-md-wh-th-01","f":"demo-md","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Mehrere Freiheitsgrade, Übung Blatt 3, Modalanalyse","r":"Aus dem Kopf, Lücken markieren","d":"2027-02-01"},{"id":"demo-md-wh-ue-05","f":"demo-md","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Übung Blatt 4, Lagrange II, Übung Blatt 5","r":"Aus dem Kopf, Lücken markieren","d":"2027-02-01"},{"id":"demo-md-ak-01b","f":"demo-md","k":"P","ty":"ak","m":60,"t":"Altklausur WS 22/23: Aufgaben 4–6","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-02-01"},{"id":"demo-ea-si-02","f":"demo-ea","k":"P","ty":"si","m":165,"t":"Klausursimulation: Altklausur WS 23/24 komplett","r":"120 min Zeitlimit, danach auswerten","d":"2027-02-02"},{"id":"demo-ea-wh-si02","f":"demo-ea","k":"P","ty":"wh","m":45,"t":"Lücken aus Simulation 2 schließen","r":"Fehlerliste abarbeiten, Themen nachlesen","d":"2027-02-02"},{"id":"demo-ea-kz-01","f":"demo-ea","k":"K","ty":"ue","m":90,"t":"Zusatzaufgaben: die schwersten Aufgaben der Übungen","r":"Nur was beim ersten Durchgang nicht sicher saß","d":"2027-02-02"},{"id":"demo-ea-kz-03","f":"demo-ea","k":"K","ty":"ue","m":60,"t":"Schnelldurchlauf aller Übungsblätter","r":"Lösungswege überfliegen","d":"2027-02-02"},{"id":"demo-sm-wh-si01","f":"demo-sm","k":"P","ty":"wh","m":45,"t":"Lücken aus Simulation 1 schließen","r":"Fehlerliste abarbeiten, Themen nachlesen","d":"2027-02-02"},{"id":"demo-md-ak-02a","f":"demo-md","k":"P","ty":"ak","m":60,"t":"Altklausur SS 23: Aufgaben 1–3","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-02-03"},{"id":"demo-md-ak-02b","f":"demo-md","k":"P","ty":"ak","m":60,"t":"Altklausur SS 23: Aufgaben 4–6","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-02-03"},{"id":"demo-md-kz-02","f":"demo-md","k":"K","ty":"ue","m":90,"t":"Zusatzaufgaben: die schwersten Aufgaben der Übungen","r":"Nur was beim ersten Durchgang nicht sicher saß","d":"2027-02-03"},{"id":"demo-dt-ue-01","f":"demo-dt","k":"P","ty":"ue","m":60,"t":"Übung Blatt 1: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-02-03"},{"id":"demo-dt-gr-01","f":"demo-dt","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Boolesche Algebra und KV-Diagramm","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-02-03"},{"id":"demo-dt-ue-02","f":"demo-dt","k":"P","ty":"ue","m":60,"t":"Übung Blatt 2: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-02-03"},{"id":"demo-dt-gr-02","f":"demo-dt","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Schaltwerke und Automaten","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-02-03"},{"id":"demo-dt-ue-03","f":"demo-dt","k":"P","ty":"ue","m":60,"t":"Übung Blatt 3: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-02-04"},{"id":"demo-dt-th-01","f":"demo-dt","k":"P","ty":"th","m":75,"t":"Schwieriger Themenblock: Automatenentwurf","r":"Gezielt nacharbeiten, danach 2 Aufgaben dazu rechnen","d":"2027-02-04"},{"id":"demo-dt-gr-03","f":"demo-dt","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Zähler und Register","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-02-04"},{"id":"demo-dt-ue-04","f":"demo-dt","k":"P","ty":"ue","m":60,"t":"Übung Blatt 4: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-02-04"},{"id":"demo-dt-gr-04","f":"demo-dt","k":"P","ty":"gr","m":40,"t":"Grundprinzip festigen: Speicher und PLD","r":"Kernaussagen und Formeln aus dem Kopf aufschreiben","d":"2027-02-04"},{"id":"demo-dt-ue-05","f":"demo-dt","k":"P","ty":"ue","m":60,"t":"Übung Blatt 5: effizient wiederholen","r":"Kernaufgaben nachrechnen, Rest überfliegen","d":"2027-02-04"},{"id":"demo-sm-kz-03","f":"demo-sm","k":"K","ty":"ue","m":60,"t":"Schnelldurchlauf aller Übungsblätter","r":"Lösungswege überfliegen","d":"2027-02-04"},{"id":"demo-dt-wh-ue-02","f":"demo-dt","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Übung Blatt 1, Boolesche Algebra und…, Übung Blatt 2","r":"Aus dem Kopf, Lücken markieren","d":"2027-02-05"},{"id":"demo-dt-ak-01a","f":"demo-dt","k":"P","ty":"ak","m":60,"t":"Altklausur WS 22/23: Aufgaben 1–3","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-02-05"},{"id":"demo-dt-ak-01b","f":"demo-dt","k":"P","ty":"ak","m":60,"t":"Altklausur WS 22/23: Aufgaben 4–6","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-02-05"},{"id":"demo-dt-wh-th-01","f":"demo-dt","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Schaltwerke und Automaten, Übung Blatt 3, Automatenentwurf","r":"Aus dem Kopf, Lücken markieren","d":"2027-02-06"},{"id":"demo-dt-wh-gr-04","f":"demo-dt","k":"P","ty":"wh","m":25,"t":"Kurz-Wiederholung: Zähler und Register, Übung Blatt 4, Speicher und PLD","r":"Aus dem Kopf, Lücken markieren","d":"2027-02-06"},{"id":"demo-dt-ak-02a","f":"demo-dt","k":"P","ty":"ak","m":60,"t":"Altklausur SS 23: Aufgaben 1–3","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-02-06"},{"id":"demo-sm-si-02","f":"demo-sm","k":"P","ty":"si","m":195,"t":"Klausursimulation: Altklausur WS 23/24 komplett","r":"150 min Zeitlimit, danach auswerten","d":"2027-02-08"},{"id":"demo-sm-wh-si02","f":"demo-sm","k":"P","ty":"wh","m":45,"t":"Lücken aus Simulation 2 schließen","r":"Fehlerliste abarbeiten, Themen nachlesen","d":"2027-02-08"},{"id":"demo-rt-kw-01","f":"demo-rt","k":"K","ty":"wh","m":45,"t":"Lockeres Wiederholen der schwierigen Themen","r":"Ohne Druck, nur durchgehen","d":"2027-02-08"},{"id":"demo-rt-kw-02","f":"demo-rt","k":"K","ty":"wh","m":60,"t":"Fehlerliste durchgehen","r":"Alle markierten Fehler noch einmal ansehen","d":"2027-02-08"},{"id":"demo-rt-kw-03","f":"demo-rt","k":"K","ty":"wh","m":45,"t":"Formeln und Kernaussagen überfliegen","r":"Kurz und entspannt","d":"2027-02-08"},{"id":"demo-dt-ak-02b","f":"demo-dt","k":"P","ty":"ak","m":60,"t":"Altklausur SS 23: Aufgaben 4–6","r":"Mit Lösung abgleichen, Fehler notieren","d":"2027-02-09"},{"id":"demo-ea-kw-01","f":"demo-ea","k":"K","ty":"wh","m":45,"t":"Lockeres Wiederholen der schwierigen Themen","r":"Ohne Druck, nur durchgehen","d":"2027-02-09"},{"id":"demo-md-si-01","f":"demo-md","k":"P","ty":"si","m":165,"t":"Klausursimulation: Altklausur WS 23/24 komplett","r":"120 min Zeitlimit, danach auswerten","d":"2027-02-10"},{"id":"demo-md-wh-si01","f":"demo-md","k":"P","ty":"wh","m":45,"t":"Lücken aus Simulation 1 schließen","r":"Fehlerliste abarbeiten, Themen nachlesen","d":"2027-02-10"},{"id":"demo-dt-si-01","f":"demo-dt","k":"P","ty":"si","m":135,"t":"Klausursimulation: Altklausur WS 23/24 komplett","r":"90 min Zeitlimit, danach auswerten","d":"2027-02-10"},{"id":"demo-dt-kz-03","f":"demo-dt","k":"K","ty":"ue","m":60,"t":"Schnelldurchlauf aller Übungsblätter","r":"Lösungswege überfliegen","d":"2027-02-10"},{"id":"demo-ea-kw-02","f":"demo-ea","k":"K","ty":"wh","m":60,"t":"Fehlerliste durchgehen","r":"Alle markierten Fehler noch einmal ansehen","d":"2027-02-11"},{"id":"demo-ea-kw-03","f":"demo-ea","k":"K","ty":"wh","m":45,"t":"Formeln und Kernaussagen überfliegen","r":"Kurz und entspannt","d":"2027-02-11"},{"id":"demo-dt-wh-si01","f":"demo-dt","k":"P","ty":"wh","m":45,"t":"Lücken aus Simulation 1 schließen","r":"Fehlerliste abarbeiten, Themen nachlesen","d":"2027-02-11"},{"id":"demo-dt-kv-01","f":"demo-dt","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 1–2, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-02-11"},{"id":"demo-sm-kz-01","f":"demo-sm","k":"K","ty":"ue","m":90,"t":"Zusatzaufgaben: die schwersten Aufgaben der Übungen","r":"Nur was beim ersten Durchgang nicht sicher saß","d":"2027-02-12"},{"id":"demo-md-kz-01","f":"demo-md","k":"K","ty":"ue","m":90,"t":"Zusatzaufgaben: die schwersten Aufgaben der Übungen","r":"Nur was beim ersten Durchgang nicht sicher saß","d":"2027-02-13"},{"id":"demo-sm-kw-01","f":"demo-sm","k":"K","ty":"wh","m":45,"t":"Lockeres Wiederholen der schwierigen Themen","r":"Ohne Druck, nur durchgehen","d":"2027-02-13"},{"id":"demo-sm-kw-02","f":"demo-sm","k":"K","ty":"wh","m":60,"t":"Fehlerliste durchgehen","r":"Alle markierten Fehler noch einmal ansehen","d":"2027-02-15"},{"id":"demo-sm-kw-03","f":"demo-sm","k":"K","ty":"wh","m":45,"t":"Formeln und Kernaussagen überfliegen","r":"Kurz und entspannt","d":"2027-02-15"},{"id":"demo-md-kw-01","f":"demo-md","k":"K","ty":"wh","m":45,"t":"Lockeres Wiederholen der schwierigen Themen","r":"Ohne Druck, nur durchgehen","d":"2027-02-16"},{"id":"demo-md-kv-01","f":"demo-md","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 1–2, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-02-16"},{"id":"demo-md-ke-01","f":"demo-md","k":"K","ty":"gr","m":30,"t":"Erklären üben: Schwingungen mit einem… und Mehrere Freiheitsgrade","r":"Laut erklären, danach 3 Kontrollfragen","d":"2027-02-16"},{"id":"demo-dt-kz-02","f":"demo-dt","k":"K","ty":"ue","m":90,"t":"Zusatzaufgaben: die schwersten Aufgaben der Übungen","r":"Nur was beim ersten Durchgang nicht sicher saß","d":"2027-02-17"},{"id":"demo-md-kw-02","f":"demo-md","k":"K","ty":"wh","m":60,"t":"Fehlerliste durchgehen","r":"Alle markierten Fehler noch einmal ansehen","d":"2027-02-17"},{"id":"demo-md-kw-03","f":"demo-md","k":"K","ty":"wh","m":45,"t":"Formeln und Kernaussagen überfliegen","r":"Kurz und entspannt","d":"2027-02-18"},{"id":"demo-md-kv-02","f":"demo-md","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 3–4, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-02-18"},{"id":"demo-md-kv-03","f":"demo-md","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 5–6, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-02-18"},{"id":"demo-dt-kz-01","f":"demo-dt","k":"K","ty":"ue","m":90,"t":"Zusatzaufgaben: die schwersten Aufgaben der Übungen","r":"Nur was beim ersten Durchgang nicht sicher saß","d":"2027-02-20"},{"id":"demo-dt-kv-02","f":"demo-dt","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 3–4, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-02-20"},{"id":"demo-dt-kw-02","f":"demo-dt","k":"K","ty":"wh","m":60,"t":"Fehlerliste durchgehen","r":"Alle markierten Fehler noch einmal ansehen","d":"2027-02-22"},{"id":"demo-dt-kv-03","f":"demo-dt","k":"K","ty":"ue","m":45,"t":"Vertiefung: Übung 5, schwere Aufgaben ohne Lösung","r":"Nur die Aufgaben, die noch nicht sicher sitzen","d":"2027-02-22"},{"id":"demo-dt-ke-01","f":"demo-dt","k":"K","ty":"gr","m":30,"t":"Erklären üben: Boolesche Algebra und… und Schaltwerke und…","r":"Laut erklären, danach 3 Kontrollfragen","d":"2027-02-22"},{"id":"demo-dt-kw-01","f":"demo-dt","k":"K","ty":"wh","m":45,"t":"Lockeres Wiederholen der schwierigen Themen","r":"Ohne Druck, nur durchgehen","d":"2027-02-23"},{"id":"demo-dt-kw-03","f":"demo-dt","k":"K","ty":"wh","m":45,"t":"Formeln und Kernaussagen überfliegen","r":"Kurz und entspannt","d":"2027-02-23"},{"id":"demo-dt-ke-02","f":"demo-dt","k":"K","ty":"gr","m":30,"t":"Erklären üben: Zähler und Register und Speicher und PLD","r":"Laut erklären, danach 3 Kontrollfragen","d":"2027-02-23"}]}</script>
+<!--LERN-DEMO-END-->
 <script>
 (function(){
 var KEY="weg-v1",S={v:1,items:[],deleted:{}},nav=[],sel=null,prevLeft=null,scrollPos=null,msg="",delArm=null;
@@ -181,7 +398,7 @@ function count(x){var d=0;x.kids.forEach(function(k){if(isDone(k))d++;});return 
 function hasProb(x){return x.kids.some(function(k){return (k.problem&&!isDone(k))||hasProb(k);});}
 function nodeAt(path){var l=S.items,n=null;path.forEach(function(id){n=l.filter(function(y){return y.id===id;})[0];l=n?n.kids:[];});return n;}
 function commit(){sweep();save();render();sched();}
-function go(p){nav=p;sel=null;prevLeft=null;scrollPos=null;msg="";gearId=null;if(FINE)af=p.length?"new-station":"new-root";render();}
+function go(p){lernOpen=false;nav=p;sel=null;prevLeft=null;scrollPos=null;msg="";gearId=null;if(FINE)af=p.length?"new-station":"new-root";render();}
 function mk(t,prob){return {id:uid(),t:t,done:false,problem:!!prob,doneWhen:"",links:[],kids:[],upd:Date.now()};}
 function addTo(list,text,prob,parent,prio){text=text.trim();if(!text)return;
  if(parent&&!parent.kids.length)parent.done=false;
@@ -354,7 +571,7 @@ function drag(h,list,lane){h.addEventListener("pointerdown",function(e){
  h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up);});}
 function root(app){
  app.appendChild(el("h1",{},["Meine Wege"]));
- app.appendChild(statsBox());
+ app.appendChild(statsBox());var lc=lernCard();if(lc)app.appendChild(lc);
  var inp=el("input",{type:"text",placeholder:"Neues Todo",maxlength:"200","aria-label":"Neues Todo","data-k":"new-root"});
  var mkc=function(pr){var v=inp.value;inp.value="";af="new-root";addTo(S.items,v,false,null,pr);};
  inp.addEventListener("keydown",function(e){if(e.key==="Enter"||e.keyCode===13){e.preventDefault();mkc(1);}});
@@ -460,6 +677,418 @@ function detail(list,x,cur,node){
   el("div",{class:"row"},acts)]);
 }
 
+/*LERN-JS-START*/
+/* ===== Lernbereich (Klausurenphase) ===== */
+var lernOpen=false,lTab="heute",lDayV=null,lWeekV=null,lMonV=null,demoOff=0,lPend=null,lErr=[],lArm="",lCopyTxt="",lOpenF={};
+var LTY={ue:"Übung",gr:"Grundlagen",th:"Themenblock",ak:"Altklausur",si:"Simulation",wh:"Wiederholung",ma:"Material"};
+var LTYP={ue:"Übungen",gr:"Grundlagen",th:"Themen",wh:"Wiederholungen",ak:"Altklausuren",si:"Simulationen",ma:"Material"};
+var LFC=["#74c7c0","#e6cc6a","#97a3ab","#3d9a94","#cdb98a","#58707c","#9fd3b5"];
+var LWT=["Mo","Di","Mi","Do","Fr","Sa","So"],LWL=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+var LMN=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+var LSAN=["unsicher","eher unsicher","geht so","ziemlich sicher","sehr sicher"],LFCOL=["#aebbc0","#c8d1d4","#efdd94","#a6d9d3","#6fc8bf"];
+
+/* --- Datum --- */
+function lp2(n){return ("0"+n).slice(-2);}
+function lAdd(k,n){var p=k.split("-"),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n));return d.getUTCFullYear()+"-"+lp2(d.getUTCMonth()+1)+"-"+lp2(d.getUTCDate());}
+function lDiff(a,b){var x=a.split("-"),y=b.split("-");return Math.round((Date.UTC(+y[0],+y[1]-1,+y[2])-Date.UTC(+x[0],+x[1]-1,+x[2]))/864e5);}
+function lWd(k){var p=k.split("-");return (new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()+6)%7;}
+function lMonday(k){return lAdd(k,-lWd(k));}
+function lDK(k){var p=k.split("-");return p[2]+"."+p[1]+".";}
+function lDL(k){return LWT[lWd(k)]+" "+lDK(k);}
+function lDF(k){var p=k.split("-");return LWL[lWd(k)]+", "+(+p[2])+". "+LMN[+p[1]-1];}
+function lDY(k){var p=k.split("-");return p[2]+"."+p[1]+"."+p[0];}
+function lKW(k){var p=k.split("-");return kwNr(new Date(+p[0],+p[1]-1,+p[2]));}
+function lFm(min){min=Math.round(min);if(min<60)return min+" min";return Math.floor(min/60)+":"+lp2(min%60)+" h";}
+function lOk(s){return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&lAdd(s,0)===s;}
+function lPct(a,b){return b>0?Math.round(100*a/b):0;}
+function lRel(m,k){var n=lDiff(m.today,k);if(n===0)return "Heute";if(n===1)return "Morgen";if(n===-1)return "Gestern";return n>0?"in "+n+" Tagen":"vor "+(-n)+" Tagen";}
+
+/* --- Zustand --- */
+function LS(){var L=S.learn;if(!L||typeof L!=="object")L=S.learn={on:false,onUpd:0,plan:null,planUpd:0,reset:0,done:{},sa:[],notes:[]};
+ if(!L.done)L.done={};if(!L.sa)L.sa=[];if(!L.notes)L.notes=[];return L;}
+function mergeLearn(a,b){try{return mergeLearn0(a,b);}catch(e){return a||b;}}
+function lArr(x){return Array.isArray(x)?x:[];}
+function mergeLearn0(a,b){if(!a&&!b)return undefined;a=a||{};b=b||{};var o={};
+ o.on=!!(((b.onUpd||0)>(a.onUpd||0))?b.on:a.on);o.onUpd=Math.max(a.onUpd||0,b.onUpd||0);
+ o.plan=(((b.planUpd||0)>(a.planUpd||0))?b.plan:a.plan)||null;o.planUpd=Math.max(a.planUpd||0,b.planUpd||0);
+ o.reset=Math.max(a.reset||0,b.reset||0);o.done={};
+ [a.done&&typeof a.done==="object"?a.done:{},b.done&&typeof b.done==="object"?b.done:{}].forEach(function(dm){for(var k in dm){var e=dm[k];if(!e||(e.t||0)<=o.reset)continue;var c=o.done[k];if(!c||e.t>c.t)o.done[k]=e;}});
+ o.sa=unionUpd(lArr(a.sa),lArr(b.sa)).filter(function(s){return s&&s.id&&(s.upd||0)>o.reset;});
+ o.notes=unionUpd(lArr(a.notes),lArr(b.notes)).filter(function(s){return s&&s.id&&(s.upd||0)>o.reset;});return o;}
+function lSetOn(v){var L=LS();L.on=!!v;L.onUpd=Date.now();commit();}
+
+/* --- Beispielplan (eingebettet, wird auf heute verschoben) --- */
+var lDemoRawV=null,lDemoCache=null;
+function lDemoRaw(){if(lDemoRawV)return lDemoRawV;try{lDemoRawV=JSON.parse(document.getElementById("lern-demo").textContent);}catch(e){lDemoRawV={from:"2027-01-11",to:"2027-01-11",created:"2027-01-08",title:"Beispiel",subjects:[],tasks:[],blocks:[],params:{}};}return lDemoRawV;}
+function lDemoPlan(){var raw=lDemoRaw(),sh=7*Math.round(lDiff(lAdd(raw.from,14),dayKey())/7);
+ if(lDemoCache&&lDemoCache.sh===sh)return lDemoCache.p;
+ var p=JSON.parse(JSON.stringify(raw));function T(k){return lAdd(k,sh);}
+ p.from=T(p.from);p.to=T(p.to);p.created=T(p.created);
+ p.subjects.forEach(function(s){s.exam=T(s.exam);s.pflichtBis=T(s.pflichtBis);s.fenster=T(s.fenster);});
+ (p.blocks||[]).forEach(function(b){b.from=T(b.from);b.to=T(b.to);});
+ p.tasks.forEach(function(t){t.d=T(t.d);});
+ lDemoCache={sh:sh,p:p};return p;}
+function lHash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0)%100;}
+function lDemoDone(x,today){if(x.d>today)return null;var h=lHash(x.id);if(x.d===today)return h<35?{d:today}:null;if(x.k==="P")return h<91?{d:x.d}:null;return h<50?{d:x.d}:null;}
+function lDemoSa(m){var o={};m.F.forEach(function(f){var ds=[];Object.keys(m.by).forEach(function(k){if(k<m.today&&m.by[k].some(function(x){return x.f===f;}))ds.push(k);});ds.sort();
+ ds.forEach(function(k,i){var base=2+2.3*(i+1)/Math.max(1,ds.length),nz=(lHash(f.id+k)%3)-1,v=Math.max(1,Math.min(5,Math.round(base+nz*.7)));o["sa-"+k+"-"+f.id]={d:k,f:f.id,v:v};});});return o;}
+function lAllSa(m){var o=m.demo?lDemoSa(m):{},L=LS(),rs=L.reset||0;
+ L.sa.forEach(function(s){if((s.upd||0)<=rs)return;var v=Math.max(0,Math.min(5,s.v|0));if(v>0)o[s.id]={d:s.d,f:s.f,v:v};else delete o[s.id];});return o;}
+
+/* --- Modell --- */
+function LM(){var L=LS(),demo=!L.plan,P=demo?lDemoPlan():L.plan,today=demo?lAdd(dayKey(),demoOff):dayKey();
+ var m={demo:demo,plan:P,today:today,F:[],fi:{},T:[],ti:{},by:{}},prm=P.params||{};
+ m.dayMax=prm.dayMax||420;m.rueckMin=prm.rueckHinweis||360;m.from=P.from;m.to=P.to;
+ (P.subjects||[]).forEach(function(s,i){var ci=(s.c==null?i:s.c),f={id:s.id,name:s.name,kurz:s.kurz||s.name.slice(0,3).toUpperCase(),exam:s.exam,time:s.examTime||"",dur:s.examDur||0,w:s.w||3,
+  col:LFC[((ci%LFC.length)+LFC.length)%LFC.length],i:i,pflichtBis:s.pflichtBis||lAdd(s.exam,-4),fenster:s.fenster||lAdd(s.exam,-21),pT:0,pD:0,kT:0,kD:0,soll:0,rueck:0,ty:{},first:null,lastP:null};
+  m.F.push(f);m.fi[f.id]=f;});
+ (P.tasks||[]).forEach(function(t,i){var f=m.fi[t.f];if(!f)return;
+  var x={id:t.id,f:f,d:t.d,k:t.k==="K"?"K":"P",ty:LTY[t.ty]?t.ty:"ma",m:Math.max(1,t.m|0),t:t.t||"",r:t.r||"",o:i,dn:null};
+  m.T.push(x);m.ti[x.id]=x;(m.by[x.d]=m.by[x.d]||[]).push(x);});
+ var dm=L.done,rs=L.reset||0;
+ m.T.forEach(function(x){var e=dm[x.id];if(e&&(e.t||0)>rs)x.dn=e.on?{d:e.d||x.d}:null;else if(demo)x.dn=lDemoDone(x,today);});
+ m.tot={pT:0,pD:0,kT:0,kD:0,soll:0,rueck:0};
+ m.T.forEach(function(x){var f=x.f,t=f.ty[x.ty]||(f.ty[x.ty]={n:0,nd:0});t.n++;if(x.dn)t.nd++;
+  if(x.k==="P"){f.pT+=x.m;if(x.dn)f.pD+=x.m;if(x.d<today){f.soll+=x.m;if(!x.dn&&f.exam>today)f.rueck+=x.m;}if(!f.lastP||x.d>f.lastP)f.lastP=x.d;}
+  else{f.kT+=x.m;if(x.dn)f.kD+=x.m;}
+  if(!f.first||x.d<f.first)f.first=x.d;});
+ m.F.forEach(function(f){m.tot.pT+=f.pT;m.tot.pD+=f.pD;m.tot.kT+=f.kT;m.tot.kD+=f.kD;m.tot.soll+=f.soll;m.tot.rueck+=f.rueck;});
+ m.rs=lRueck(m);m.sa=lAllSa(m);return m;}
+function lRueck(m){var today=m.today,pl=0;(m.by[today]||[]).forEach(function(x){if(x.k==="P")pl+=x.m;});
+ var room=Math.max(0,m.dayMax-pl),c=m.T.filter(function(x){return x.k==="P"&&x.d<today&&x.f.exam>today&&(!x.dn||x.dn.d===today);});
+ c.sort(function(a,b){return (a.f.exam<b.f.exam?-1:a.f.exam>b.f.exam?1:0)||(a.d<b.d?-1:a.d>b.d?1:0)||a.o-b.o;});
+ var sel=[],more=[],used=0,open=0;
+ c.forEach(function(x){if(!x.dn)open+=x.m;if(x.dn||used+x.m<=room+15){sel.push(x);used+=x.m;}else more.push(x);});
+ var moreMin=0;more.forEach(function(x){moreMin+=x.m;});return {sel:sel,more:more,open:open,selMin:used,moreMin:moreMin};}
+function lBlk(m,k){var r=null;(m.plan.blocks||[]).forEach(function(b){if(k>=b.from&&k<=b.to&&(!r||b.f<r.f))r=b;});return r;}
+function lInfo(m,k){var isT=k===m.today,tk=(m.by[k]||[]).slice(),rs=isT?m.rs.sel:[],mn=0,mx=0,dp=0,dk=0;
+ tk.forEach(function(x){mx+=x.m;if(x.k==="P")mn+=x.m;});rs.forEach(function(x){mx+=x.m;mn+=x.m;});
+ if(rs.length)mx=Math.min(mx,Math.max(m.dayMax,mn));
+ m.T.forEach(function(x){if(x.dn&&x.dn.d===k){if(x.k==="P")dp+=x.m;else dk+=x.m;}});
+ return {k:k,tasks:tk,rs:rs,min:mn,max:mx,dp:dp,dk:dk,blk:lBlk(m,k),ex:m.F.filter(function(f){return f.exam===k;}),isT:isT};}
+function lSched(m,k){var a=m.by[k]||[],o={n:a.length,nd:0,pn:0,pd:0,pm:0,pdm:0,km:0,kdm:0,fm:{}};
+ a.forEach(function(x){if(x.dn)o.nd++;if(x.k==="P"){o.pn++;o.pm+=x.m;if(x.dn){o.pd++;o.pdm+=x.m;}}else{o.km+=x.m;if(x.dn)o.kdm+=x.m;}
+  var z=o.fm[x.f.id]||(o.fm[x.f.id]={f:x.f,m:0,dm:0,n:0});z.m+=x.m;z.n++;if(x.dn)z.dm+=x.m;});
+ o.fs=Object.keys(o.fm).map(function(id){return o.fm[id];}).sort(function(p,q){return q.m-p.m;});return o;}
+function lNextExam(m){var r=null;m.F.forEach(function(f){if(f.exam>=m.today&&(!r||f.exam<r.exam))r=f;});return r;}
+function lExamTxt(m,f){var n=lDiff(m.today,f.exam);if(n<0)return "Klausur war am "+lDK(f.exam);if(n===0)return "Klausur heute"+(f.time?" "+f.time:"");return "Klausur "+lDL(f.exam)+(f.time?" "+f.time:"")+" · in "+n+(n===1?" Tag":" Tagen");}
+
+/* --- Grafik --- */
+function lSvg(html,cls){var d=el("span",{class:cls||"lr-svg"});d.innerHTML=html;return d;}
+function lPie(sz,col,pf,kf){var r=34,R=44,C=2*Math.PI*R;pf=Math.max(0,Math.min(1,pf||0));kf=Math.max(0,Math.min(1,kf||0));
+ var s='<svg viewBox="0 0 100 100" width="'+sz+'" height="'+sz+'" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="'+r+'" class="lr-pt"/>';
+ if(pf>=.999)s+='<circle cx="50" cy="50" r="'+r+'" fill="'+col+'"/>';
+ else if(pf>0){var a=pf*2*Math.PI;s+='<path d="M50 50 L50 '+(50-r)+' A'+r+' '+r+' 0 '+(pf>.5?1:0)+' 1 '+(50+r*Math.sin(a)).toFixed(2)+' '+(50-r*Math.cos(a)).toFixed(2)+' Z" fill="'+col+'"/>';}
+ s+='<circle cx="50" cy="50" r="'+R+'" fill="none" class="lr-pk0" stroke-width="7"/>';
+ if(kf>0)s+='<circle cx="50" cy="50" r="'+R+'" fill="none" class="lr-pk1" stroke-width="7" stroke-dasharray="'+(C*kf).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 50 50)"/>';
+ return lSvg(s+'</svg>',"lr-pie");}
+function lFPie(f,sz){return lPie(sz,f.col,f.pT?f.pD/f.pT:0,f.kT?f.kD/f.kT:0);}
+function lFace(v,sz){var my=66+(v-3)*9;return '<svg viewBox="0 0 100 100" width="'+sz+'" height="'+sz+'" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44" fill="'+LFCOL[v-1]+'" stroke="#2f4550" stroke-opacity=".35" stroke-width="3"/><circle cx="35" cy="42" r="5" fill="#23343a"/><circle cx="65" cy="42" r="5" fill="#23343a"/><path d="M30 66 Q50 '+my+' 70 66" fill="none" stroke="#23343a" stroke-width="5" stroke-linecap="round"/></svg>';}
+function lSpark(vals,w,h){var n=vals.length;if(n<2)return "";var pts=vals.map(function(v,i){return [(i*(w-8)/(n-1)+4),(h-4-(v-1)*(h-8)/4)];});
+ return '<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" aria-hidden="true" focusable="false"><polyline points="'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ")+'" fill="none" stroke="var(--lr-tq2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+pts[n-1][0].toFixed(1)+'" cy="'+pts[n-1][1].toFixed(1)+'" r="3.5" fill="var(--lr-ye2)"/></svg>';}
+var LFLAG='<svg viewBox="0 0 16 18" width="14" height="16" aria-hidden="true" focusable="false"><path d="M3 1v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3.5 2h10l-3 3.4 3 3.4h-10z" fill="currentColor"/></svg>';
+function lBar(pct,soll){var b=el("div",{class:"lr-bar",role:"img","aria-label":Math.round(pct*100)+" Prozent"},[el("div",{class:"lr-bf",style:"width:"+Math.round(pct*100)+"%"})]);
+ if(soll!=null)b.appendChild(el("i",{class:"lr-bs",style:"left:"+Math.round(soll*100)+"%",title:"Soll bis gestern: "+Math.round(soll*100)+" %"}));return b;}
+function lSwitch(on,fn,label){return el("button",{type:"button",role:"switch","aria-checked":on?"true":"false","aria-label":label||"Klausurenphase",class:"lr-sw"+(on?" on":""),onclick:fn},[el("span",{class:"lr-knob"})]);}
+
+/* --- Aufgaben --- */
+function lSetDone(m,x,on){var L=LS(),e=L.done[x.id];L.done[x.id]={t:Date.now(),on:on?1:0,d:on?m.today:((e&&e.d)||m.today)};commit();}
+function lTaskRow(m,x,o){o=o||{};var cb=el("input",{type:"checkbox",class:"lr-cb","aria-label":x.t,"data-k":"lc-"+x.id});cb.checked=!!x.dn;
+ cb.addEventListener("change",function(){lSetDone(m,x,cb.checked);});
+ var meta=[el("span",{class:"lr-ty t-"+x.ty},[LTY[x.ty]]),x.k==="K"?el("span",{class:"lr-kur"},["Kür"]):null];
+ if(o.date)meta.push(el("span",{class:"lr-late"},["geplant "+lDL(x.d)]));
+ if(o.fach)meta.push(el("span",{class:"lr-fchip",style:"--c:"+x.f.col},[x.f.kurz]));
+ if(x.r)meta.push(el("span",{class:"lr-ref"},[x.r]));
+ return el("label",{class:"lr-task"+(x.dn?" dn":"")+(x.k==="K"?" k":"")},[cb,el("div",{class:"lr-tt"},[el("div",{class:"lr-t1"},[x.t]),el("div",{class:"lr-t2"},meta)]),el("div",{class:"lr-min"},[lFm(x.m)])]);}
+
+/* --- Kopf, Tabs --- */
+function lOpenArea(){lernOpen=true;render();window.scrollTo(0,0);}
+function lHead(m){var L=LS();
+ return el("div",{},[el("div",{class:"lr-top"},[el("button",{class:"lr-back",type:"button",onclick:function(){lernOpen=false;go([]);window.scrollTo(0,0);}},["← Alle Wege"]),
+  el("div",{class:"lr-phase"},[el("span",{},["Klausurenphase"]),lSwitch(L.on,function(){lSetOn(!L.on);})])]),
+  el("h1",{class:"lr-h1"},["Lernen"]),
+  el("p",{class:"lr-sub"},[m.demo?"Beispielansicht mit erfundenen Daten":(m.plan.title||"Lernplan")+" · "+lDK(m.from)+"–"+lDK(m.to)+m.to.slice(0,4)])]);}
+function lTabs(){var T=[["heute","Heute"],["woche","Woche"],["monat","Monat"],["faecher","Fächer"],["plan","Plan"]];
+ return el("div",{class:"lr-tabs",role:"tablist"},T.map(function(t){return el("button",{type:"button",role:"tab","aria-selected":lTab===t[0]?"true":"false",class:"lr-tab"+(lTab===t[0]?" on":""),onclick:function(){if(t[0]==="heute")lDayV=null;lTab=t[0];render();window.scrollTo(0,0);}},[t[1]]);}));}
+function lDemoBanner(){return el("div",{class:"lr-demo"},[el("strong",{},["Beispielplan"])," – alle Daten sind erfunden und dienen nur zum Feinjustieren der Ansicht. Unter „Plan“ lädst du deine ",el("code",{},["lernplan.json"]),", dann verschwindet dieser Hinweis."]);}
+function lGoDay(k){lDayV=k;lTab="heute";render();window.scrollTo(0,0);}
+
+/* --- Tab Heute --- */
+function lDayNav(m,k){return el("div",{class:"lr-nav"},[
+ el("button",{class:"lr-nb",type:"button","aria-label":"Vorheriger Tag",onclick:function(){lDayV=lAdd(k,-1);render();}},["‹"]),
+ el("div",{class:"lr-nt"},[el("strong",{},[lDF(k)]),el("span",{class:"lr-mute"},[lRel(m,k)+" · KW "+lKW(k)])]),
+ el("button",{class:"lr-nb",type:"button","aria-label":"Nächster Tag",onclick:function(){lDayV=lAdd(k,1);render();}},["›"]),
+ k!==m.today?el("button",{class:"lr-pill",type:"button",onclick:function(){lDayV=null;render();}},["Heute"]):null]);}
+function lDaySum(m,i){var scale=Math.max(i.max,i.dp+i.dk,60),pw=100*i.dp/scale,kw=100*i.dk/scale,st,cls="";
+ if(!i.max&&!i.dp&&!i.dk)st="Für diesen Tag ist nichts geplant.";
+ else if(i.dp+i.dk>=i.max&&i.max>0){st="Maximum erreicht. Mehr bringt heute nichts, Feierabend.";cls="ok";}
+ else if(i.dp>=i.min&&i.min>0){st="Minimum erreicht. Alles darüber ist Bonus.";cls="ok";}
+ else st="Noch "+lFm(Math.max(0,i.min-i.dp))+" bis zum Minimum.";
+ return el("div",{class:"lr-card lr-sum"},[
+  el("div",{class:"lr-sumh"},[el("div",{},[el("div",{class:"lr-big"},[lFm(i.dp+i.dk)]),el("div",{class:"lr-mute"},["heute erledigt"])]),
+   el("div",{class:"lr-mm"},[el("div",{},[el("span",{class:"lr-lbl"},["Minimum"]),el("strong",{},[lFm(i.min)])]),el("div",{},[el("span",{class:"lr-lbl"},["Maximum"]),el("strong",{},[lFm(i.max)])])])]),
+  el("div",{class:"lr-dbar"},[el("div",{class:"lr-fp",style:"width:"+pw+"%"}),el("div",{class:"lr-fk",style:"left:"+pw+"%;width:"+kw+"%"}),
+   el("i",{class:"lr-tick tmin",style:"left:"+(100*i.min/scale)+"%"}),el("i",{class:"lr-tick tmax",style:"left:"+(100*i.max/scale)+"%"})]),
+  el("div",{class:"lr-leg"},[el("span",{},[el("i",{class:"lr-lp"}),"Pflicht "+lFm(i.dp)]),el("span",{},[el("i",{class:"lr-lk"}),"Kür "+lFm(i.dk)]),el("span",{},[el("i",{class:"lr-lt1"}),"Minimum"]),el("span",{},[el("i",{class:"lr-lt2"}),"Maximum"])]),
+  el("p",{class:"lr-st "+cls},[st])]);}
+function lGroups(m,i){var g={},ord=[];function add(x){var o=g[x.f.id]||(g[x.f.id]={f:x.f,p:[],k:[],min:0});if(!g[x.f.id].seen){g[x.f.id].seen=1;ord.push(o);}(x.k==="P"?o.p:o.k).push(x);o.min+=x.m;}
+ i.tasks.forEach(add);ord.sort(function(a,b){return b.min-a.min;});return ord;}
+function lFachHead(m,f,sub){return el("div",{class:"lr-gh"},[lFPie(f,38),el("div",{class:"lr-gt"},[el("strong",{},[f.name]),el("span",{class:"lr-mute"},[lExamTxt(m,f)])]),sub?el("div",{class:"lr-gm"},[sub]):null]);}
+function tabHeute(body,m){var k=lDayV||m.today,i=lInfo(m,k);
+ body.appendChild(lDayNav(m,k));body.appendChild(lDaySum(m,i));
+ if(k===m.today&&m.rs.open>=m.rueckMin)body.appendChild(el("div",{class:"lr-warn"},[el("strong",{},["Rückstand "+lFm(m.rs.open)+". "]),"Das ist mehr als ein voller Lerntag. Unter „Plan“ kannst du den Stand kopieren und den Plan neu berechnen lassen."]));
+ if(i.blk)body.appendChild(el("div",{class:"lr-note"},[el("strong",{},[i.blk.label||"Sperrzeit"]),i.blk.f>0?" – nur etwa "+Math.round(i.blk.f*100)+" % der Zeit":" – frei"]));
+ i.ex.forEach(function(f){body.appendChild(el("div",{class:"lr-exam",style:"--c:"+f.col},[lSvg(LFLAG,"lr-flag"),el("div",{},[el("strong",{},["Klausur "+f.name]),el("span",{class:"lr-mute"},[(f.time?f.time+" Uhr":"")+(f.dur?" · "+f.dur+" min":"")])])]));});
+ if(i.rs.length){var rc=el("div",{class:"lr-card lr-rs"},[el("div",{class:"lr-rsh"},[el("strong",{},["Nachholen"]),el("span",{class:"lr-mute"},[i.rs.length+" Aufgaben aus früheren Tagen · "+lFm(i.rs.reduce(function(a,x){return a+x.m;},0))])])]);
+  i.rs.forEach(function(x){rc.appendChild(lTaskRow(m,x,{date:true,fach:true}));});
+  if(m.rs.more.length)rc.appendChild(el("p",{class:"lr-mute lr-more"},["Weitere "+m.rs.more.length+" Rückstände ("+lFm(m.rs.moreMin)+") folgen an den nächsten Tagen, damit der Tag nicht überläuft."]));
+  body.appendChild(rc);}
+ lGroups(m,i).forEach(function(G){var c=el("div",{class:"lr-card"},[lFachHead(m,G.f,lFm(G.min)+" geplant")]);
+  G.p.concat(G.k).forEach(function(x){c.appendChild(lTaskRow(m,x));});body.appendChild(c);});
+ if(!i.tasks.length&&!i.rs.length){var why;
+  if(k<m.from)why="Der Plan beginnt am "+lDL(m.from)+".";else if(k>m.to)why="Die Klausurenphase ist vorbei.";
+  else if(i.blk&&!i.blk.f)why="Frei: "+(i.blk.label||"Sperrzeit")+".";else if(i.ex.length)why="Klausurtag, heute wird nichts weiter gelernt.";
+  else if(((m.plan.params||{}).ruhetage||[]).indexOf(LWT[lWd(k)])>=0)why="Ruhetag.";else why="Hier ist nichts eingeplant, das ist Puffer.";
+  body.appendChild(el("div",{class:"lr-card lr-empty"},[why]));}
+ var ab=lAbschluss(m,k,i);if(ab)body.appendChild(ab);}
+function lFachsOfDay(m,k,i){var ids={},o=[];function add(f){if(!ids[f.id]){ids[f.id]=1;o.push(f);}}
+ i.tasks.forEach(function(x){add(x.f);});i.rs.forEach(function(x){add(x.f);});m.T.forEach(function(x){if(x.dn&&x.dn.d===k)add(x.f);});return o;}
+function lSetSa(k,fid,v){var L=LS(),id="sa-"+k+"-"+fid,e=L.sa.filter(function(s){return s.id===id;})[0];
+ if(e){e.v=v;e.upd=Date.now();}else L.sa.push({id:id,d:k,f:fid,v:v,upd:Date.now()});commit();}
+function lSetNote(k,val){var L=LS(),id="dn-"+k,e=L.notes.filter(function(s){return s.id===id;})[0];val=val.slice(0,500);
+ if(e){e.n=val;e.upd=Date.now();}else if(val)L.notes.push({id:id,d:k,n:val,upd:Date.now()});save();sched();}
+function lAbschluss(m,k,i){if(k>m.today)return null;var fs=lFachsOfDay(m,k,i);if(!fs.length)return null;
+ var L=LS(),nt=L.notes.filter(function(s){return s.id==="dn-"+k&&(s.upd||0)>(L.reset||0);})[0];
+ var c=el("div",{class:"lr-card lr-sa"},[el("h2",{},["Tagesabschluss"]),el("p",{class:"lr-mute"},["Wie sicher fühlst du dich nach diesem Tag im jeweiligen Fach?"])]);
+ fs.forEach(function(f){var cur=m.sa["sa-"+k+"-"+f.id],cv=cur?cur.v:0,row=el("div",{class:"lr-sar"},[el("div",{class:"lr-sahead"},[el("span",{class:"lr-dot",style:"background:"+f.col}),el("strong",{},[f.name]),el("span",{class:"lr-mute lr-sal"},[cv?LSAN[cv-1]:"noch offen"])])]);
+  var fb=el("div",{class:"lr-faces",role:"radiogroup","aria-label":"Selbsteinschätzung "+f.name});
+  for(var v=1;v<=5;v++)(function(v){var b=el("button",{type:"button",role:"radio","aria-checked":cv===v?"true":"false",class:"lr-face"+(cv===v?" on":""),title:LSAN[v-1],"aria-label":LSAN[v-1],onclick:function(){lSetSa(k,f.id,cv===v?0:v);}});b.appendChild(lSvg(lFace(v,34),"lr-svg"));fb.appendChild(b);})(v);
+  row.appendChild(fb);c.appendChild(row);});
+ var ta=el("textarea",{rows:"2",placeholder:"Notiz zum Tag, z. B. was noch hakt (optional)","aria-label":"Notiz zum Tag","data-k":"lr-note",class:"lr-ta"});ta.value=nt?nt.n:"";
+ ta.addEventListener("change",function(){lSetNote(k,ta.value);});c.appendChild(ta);return c;}
+
+/* --- Tab Woche --- */
+function lWeekSummary(m,mon){var days=[],tm=0,tM=0,done=0,fm={};
+ for(var d=0;d<7;d++){var k=lAdd(mon,d),s=lSched(m,k);days.push(k);tm+=s.pm;tM+=s.pm+s.km;done+=s.pdm+s.kdm;s.fs.forEach(function(z){fm[z.f.id]=(fm[z.f.id]||0)+z.m;});}
+ return {days:days,min:tm,max:tM,done:done,fm:fm};}
+function lDayCard(m,k){var s=lSched(m,k),blk=lBlk(m,k),ex=m.F.filter(function(f){return f.exam===k;}),past=k<m.today,st="";
+ var cls="lr-dc"+(k===m.today?" tdy":"")+(past?" past":"")+(blk?" blk":"")+(ex.length?" ex":"");
+ var head=el("div",{class:"lr-dh"},[el("strong",{},[LWT[lWd(k)]+" "+lDK(k)])]);
+ if(s.pn&&past)head.appendChild(s.pd===s.pn?el("span",{class:"lr-okc",title:"Pflicht erledigt"},["✓"]):el("span",{class:"lr-open",title:"Pflicht offen"},[(s.pn-s.pd)+" offen"]));
+ else if(k===m.today)head.appendChild(el("span",{class:"lr-tg"},["heute"]));
+ var b=el("div",{class:"lr-dbody"});
+ ex.forEach(function(f){b.appendChild(el("div",{class:"lr-dex",style:"--c:"+f.col},[lSvg(LFLAG,"lr-flag"),"Klausur "+f.kurz+(f.time?" "+f.time:"")]));});
+ if(blk)b.appendChild(el("div",{class:"lr-dbk"},[(blk.label||"Sperrzeit")+(blk.f>0?" · "+Math.round(blk.f*100)+" %":" · frei")]));
+ s.fs.forEach(function(z){b.appendChild(el("div",{class:"lr-dfr",style:"--c:"+z.f.col},[el("div",{class:"lr-dft"},[el("strong",{},[z.f.kurz]),el("span",{},[lFm(z.m)])]),el("div",{class:"lr-mini"},[el("div",{style:"width:"+lPct(z.dm,z.m)+"%;background:"+z.f.col})])]));});
+ if(!s.fs.length&&!blk&&!ex.length)b.appendChild(el("div",{class:"lr-mute lr-dfree"},[((m.plan.params||{}).ruhetage||[]).indexOf(LWT[lWd(k)])>=0?"Ruhetag":"frei"]));
+ var foot=s.pm||s.km?el("div",{class:"lr-dfoot"},[el("span",{},["min "+lFm(s.pm)]),el("span",{},["max "+lFm(s.pm+s.km)])]):null;
+ var c=el("div",{class:cls,role:"button",tabindex:"0","aria-label":lDF(k),onclick:function(){lGoDay(k);},onkeydown:function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();lGoDay(k);}}},[head,b,foot]);return c;}
+function tabWoche(body,m){var mon=lWeekV||lMonday(m.today),W=lWeekSummary(m,mon),sun=lAdd(mon,6);
+ body.appendChild(el("div",{class:"lr-nav"},[el("button",{class:"lr-nb",type:"button","aria-label":"Vorherige Woche",onclick:function(){lWeekV=lAdd(mon,-7);render();}},["‹"]),
+  el("div",{class:"lr-nt"},[el("strong",{},["KW "+lKW(mon)]),el("span",{class:"lr-mute"},[lDK(mon)+" – "+lDK(sun)+sun.slice(0,4)])]),
+  el("button",{class:"lr-nb",type:"button","aria-label":"Nächste Woche",onclick:function(){lWeekV=lAdd(mon,7);render();}},["›"]),
+  mon!==lMonday(m.today)?el("button",{class:"lr-pill",type:"button",onclick:function(){lWeekV=null;render();}},["Diese Woche"]):null]));
+ var tot=0;m.F.forEach(function(f){tot+=W.fm[f.id]||0;});
+ var sc=el("div",{class:"lr-card"},[el("div",{class:"lr-wsum"},[el("div",{},[el("span",{class:"lr-lbl"},["Geplant (Minimum)"]),el("strong",{},[lFm(W.min)])]),el("div",{},[el("span",{class:"lr-lbl"},["Geplant (Maximum)"]),el("strong",{},[lFm(W.max)])]),el("div",{},[el("span",{class:"lr-lbl"},["Erledigt"]),el("strong",{},[lFm(W.done)])])])]);
+ if(tot){var sb=el("div",{class:"lr-stack"});m.F.forEach(function(f){var v=W.fm[f.id]||0;if(v)sb.appendChild(el("div",{style:"width:"+(100*v/tot)+"%;background:"+f.col,title:f.name+" "+lFm(v)}));});sc.appendChild(sb);
+  var lg=el("div",{class:"lr-chips"});m.F.forEach(function(f){if(W.fm[f.id])lg.appendChild(el("span",{class:"lr-fchip",style:"--c:"+f.col},[f.kurz+" "+lFm(W.fm[f.id])]));});sc.appendChild(lg);}
+ body.appendChild(sc);
+ var grid=el("div",{class:"lr-week"});W.days.forEach(function(k){grid.appendChild(lDayCard(m,k));});body.appendChild(grid);}
+
+/* --- Tab Monat --- */
+function tabMonat(body,m){var first=lMonV||(m.today.slice(0,7)+"-01"),y=+first.slice(0,4),mo=+first.slice(5,7),nd=new Date(Date.UTC(y,mo,0)).getUTCDate(),lastK=lAdd(first,nd-1);
+ function shiftM(n){var t=mo-1+n,yy=y+Math.floor(t/12),mm=((t%12)+12)%12;lMonV=yy+"-"+lp2(mm+1)+"-01";render();}
+ body.appendChild(el("div",{class:"lr-nav"},[el("button",{class:"lr-nb",type:"button","aria-label":"Vorheriger Monat",onclick:function(){shiftM(-1);}},["‹"]),
+  el("div",{class:"lr-nt"},[el("strong",{},[LMN[mo-1]+" "+y])]),el("button",{class:"lr-nb",type:"button","aria-label":"Nächster Monat",onclick:function(){shiftM(1);}},["›"]),
+  first!==m.today.slice(0,7)+"-01"?el("button",{class:"lr-pill",type:"button",onclick:function(){lMonV=null;render();}},["Heute"]):null]));
+ var g=el("div",{class:"lr-mg"});LWT.forEach(function(w){g.appendChild(el("div",{class:"lr-mw"},[w]));});
+ var k=lMonday(first),end=lAdd(lMonday(lastK),6);
+ while(k<=end){(function(k){var s=lSched(m,k),blk=lBlk(m,k),ex=m.F.filter(function(f){return f.exam===k;}),out=k.slice(0,7)!==first.slice(0,7),past=k<m.today;
+  var cls="lr-mc"+(k===m.today?" tdy":"")+(out?" out":"")+(blk?" blk":"")+(ex.length?" ex":"");
+  var c=el("div",{class:cls,role:"button",tabindex:"0","aria-label":lDF(k),onclick:function(){lGoDay(k);},onkeydown:function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();lGoDay(k);}}},[el("span",{class:"lr-mn"},[String(+k.slice(8))])]);
+  if(ex.length){var fl=el("span",{class:"lr-mfl"});fl.innerHTML=LFLAG;c.appendChild(fl);}
+  var dots=el("div",{class:"lr-dots"});s.fs.slice(0,4).forEach(function(z){dots.appendChild(el("i",{class:"lr-dt"+(past&&z.dm<z.m?" miss":""),style:"background:"+z.f.col}));});c.appendChild(dots);
+  if(past&&s.pn&&s.pd===s.pn)c.appendChild(el("span",{class:"lr-mok"},["✓"]));
+  ex.forEach(function(f){c.appendChild(el("span",{class:"lr-mex",style:"color:"+f.col},[f.kurz]));});
+  g.appendChild(c);})(k);k=lAdd(k,1);}
+ body.appendChild(el("div",{class:"lr-card lr-mcard"},[g]));
+ var lg=el("div",{class:"lr-card"},[el("div",{class:"lr-chips"},m.F.map(function(f){return el("span",{class:"lr-fchip",style:"--c:"+f.col},[f.kurz+" · "+f.name]);}))]);
+ var bl=(m.plan.blocks||[]).filter(function(b){return b.to>=first&&b.from<=lastK;});
+ if(bl.length){lg.appendChild(el("div",{class:"lr-mute lr-bl"},[el("i",{class:"lr-hatch"}),"Sperrzeiten: "+bl.map(function(b){return (b.label||"Sperrzeit")+" "+(b.from===b.to?lDK(b.from):lDK(b.from)+"–"+lDK(b.to))+(b.f>0?" ("+Math.round(b.f*100)+" %)":"");}).join(" · ")]));}
+ lg.appendChild(el("div",{class:"lr-mute lr-bl"},["Punkte = Fächer mit Aufgaben am Tag, gelb umrandet = nicht alles erledigt · ✓ = Pflicht des Tages erledigt."]));
+ body.appendChild(lg);}
+
+/* --- Tab Fächer --- */
+function lPlanDays(m){var n=0,mn=0,mx=0,k=m.from;while(k<=m.to&&n<400){var s=lSched(m,k);mn+=s.pm;mx+=s.pm+s.km;n++;k=lAdd(k,1);}return {n:n,mn:mn,mx:mx};}
+function lTimeline(m){var t0=m.from,t1=m.to,N=Math.max(1,lDiff(t0,t1)),pos=function(k){return Math.max(0,Math.min(100,100*lDiff(t0,k)/N));};
+ var c=el("div",{class:"lr-card"},[el("h2",{},["Zeitstrahl"])]),tl=el("div",{class:"lr-tl"});
+ var ax=el("div",{class:"lr-tlrow lr-tlax"},[el("div",{class:"lr-tll"}),el("div",{class:"lr-tlt"})]);
+ for(var k=lMonday(t0);k<=t1;k=lAdd(k,7)){if(k<t0)continue;ax.lastChild.appendChild(el("span",{class:"lr-tlk",style:"left:"+pos(k)+"%"},[lDK(k).slice(0,5)]));}
+ tl.appendChild(ax);
+ m.F.forEach(function(f){var row=el("div",{class:"lr-tlrow"}),tr=el("div",{class:"lr-tlt"});
+  (m.plan.blocks||[]).forEach(function(b){var a=pos(b.from),z=pos(lAdd(b.to,1));tr.appendChild(el("i",{class:"lr-tlb",style:"left:"+a+"%;width:"+Math.max(.8,z-a)+"%",title:b.label||"Sperrzeit"}));});
+  var ws=f.fenster<t0?t0:f.fenster;tr.appendChild(el("i",{class:"lr-tlw",style:"left:"+pos(ws)+"%;width:"+(pos(f.exam)-pos(ws))+"%;background:"+f.col}));
+  if(f.first&&f.lastP){var a=pos(f.first),z=pos(lAdd(f.lastP,1)),pr=f.pT?f.pD/f.pT:0;
+   tr.appendChild(el("i",{class:"lr-tlp",style:"left:"+a+"%;width:"+(z-a)+"%;background:"+f.col}));
+   tr.appendChild(el("i",{class:"lr-tlpd",style:"left:"+a+"%;width:"+((z-a)*pr)+"%;background:"+f.col}));
+   tr.appendChild(el("i",{class:"lr-tlbuf",style:"left:"+z+"%;width:"+Math.max(0,pos(f.exam)-z)+"%"}));}
+  var fl=el("span",{class:"lr-tlf",style:"left:"+pos(f.exam)+"%;color:"+f.col});fl.innerHTML=LFLAG;tr.appendChild(fl);
+  row.appendChild(el("div",{class:"lr-tll"},[el("span",{class:"lr-fchip",style:"--c:"+f.col},[f.kurz])]));row.appendChild(tr);tl.appendChild(row);});
+ if(m.today>=t0&&m.today<=t1)tl.appendChild(el("i",{class:"lr-tln",style:"left:calc(58px + (100% - 58px) * "+(pos(m.today)/100)+")",title:"Heute"}));
+ c.appendChild(tl);
+ c.appendChild(el("div",{class:"lr-mute lr-tlleg"},[el("i",{class:"lr-tlw2"}),"3-Wochen-Fenster ",el("i",{class:"lr-tlp2"}),"Pflichtprogramm (dunkel = erledigt) ",el("i",{class:"lr-tlbuf2"}),"Puffer bis zur Klausur"]));return c;}
+function lFachCard(m,f){var tot=m.tot.pT+m.tot.kT,share=lPct(f.pT+f.kT,tot),sa=[];
+ Object.keys(m.sa).forEach(function(id){var s=m.sa[id];if(s.f===f.id)sa.push(s);});sa.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0;});
+ var c=el("div",{class:"lr-card lr-fc"}),top=el("div",{class:"lr-fct"},[lFPie(f,92),el("div",{class:"lr-fci"},[el("strong",{class:"lr-fcn"},[f.name]),el("div",{class:"lr-mute"},[lExamTxt(m,f)]),
+  el("div",{class:"lr-fcp"},[el("span",{class:"lr-big2"},[lPct(f.pD,f.pT)+" %"]),el("span",{class:"lr-mute"},[" Pflicht · "+lFm(f.pD)+" von "+lFm(f.pT)])]),
+  el("div",{class:"lr-mute"},["Kür "+lFm(f.kD)+" von "+lFm(f.kT)+" · "+share+" % der Lernzeit"])])]);
+ c.appendChild(top);
+ var chips=el("div",{class:"lr-chips"});
+ chips.appendChild(el("span",{class:"lr-chip"},["Pflicht fertig bis "+lDL(f.pflichtBis)+(f.lastP?" (Plan: "+lDK(f.lastP)+")":"")]));
+ if(f.rueck>0)chips.appendChild(el("span",{class:"lr-chip warn"},["Rückstand "+lFm(f.rueck)]));
+ c.appendChild(chips);
+ var tg=el("div",{class:"lr-tys"});["ue","gr","th","wh","ak","si","ma"].forEach(function(t){var z=f.ty[t];if(!z)return;tg.appendChild(el("div",{class:"lr-tyc"},[el("div",{class:"lr-tyl"},[el("span",{},[LTYP[t]]),el("strong",{},[z.nd+"/"+z.n])]),el("div",{class:"lr-mini"},[el("div",{style:"width:"+lPct(z.nd,z.n)+"%;background:"+f.col})])]));});
+ c.appendChild(tg);
+ var last=sa.length?sa[sa.length-1]:null,vals=sa.slice(-10).map(function(s){return s.v;});
+ var sr=el("div",{class:"lr-sarow"},[el("span",{class:"lr-lbl"},["Selbsteinschätzung"])]);
+ if(last){sr.appendChild(lSvg(lFace(last.v,30),"lr-svg"));sr.appendChild(el("span",{class:"lr-mute"},["zuletzt "+LSAN[last.v-1]+" ("+lDK(last.d)+")"]));if(vals.length>1)sr.appendChild(lSvg(lSpark(vals,96,30),"lr-spark"));}
+ else sr.appendChild(el("span",{class:"lr-mute"},["noch keine Einschätzung"]));
+ c.appendChild(sr);
+ var open=!!lOpenF[f.id];
+ c.appendChild(el("button",{type:"button",class:"lr-more",onclick:function(){lOpenF[f.id]=!open;render();}},[open?"Aufgaben ausblenden":"Alle Aufgaben ("+m.T.filter(function(x){return x.f===f;}).length+") anzeigen"]));
+ if(open){var ul=el("div",{class:"lr-all"}),lastD="";m.T.filter(function(x){return x.f===f;}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.o-b.o;}).forEach(function(x){if(x.d!==lastD){lastD=x.d;ul.appendChild(el("div",{class:"lr-dsep"},[lDL(x.d)]));}ul.appendChild(lTaskRow(m,x));});c.appendChild(ul);}
+ return c;}
+function tabFaecher(body,m){var t=m.tot,pd=lPlanDays(m),pct=t.pT?t.pD/t.pT:0,soll=t.pT?t.soll/t.pT:0,nx=lNextExam(m);
+ var over=el("div",{class:"lr-card lr-over"},[el("div",{class:"lr-ovt"},[lPie(120,"var(--lr-tq)",pct,t.kT?t.kD/t.kT:0),el("div",{class:"lr-ovi"},[el("div",{class:"lr-big"},[Math.round(pct*100)+" %"]),el("div",{class:"lr-mute"},["Pflichtprogramm gesamt"]),
+  el("div",{class:"lr-mute"},[lFm(t.pD)+" von "+lFm(t.pT)]),el("div",{class:"lr-mute"},["Kür "+lFm(t.kD)+" von "+lFm(t.kT)])])]),lBar(pct,soll),
+  el("div",{class:"lr-ovr"},[el("span",{},["Soll bis gestern "+Math.round(soll*100)+" %"]),el("span",{class:t.rueck>0?"lr-rue":""},["Rückstand "+lFm(t.rueck)])]),
+  el("div",{class:"lr-mute lr-ovr"},[el("span",{},[nx?"Nächste Klausur: "+nx.name+", "+lDL(nx.exam)+" (in "+lDiff(m.today,nx.exam)+" Tagen)":"Alle Klausuren sind geschrieben."]),el("span",{},["Ø pro Tag "+lFm(pd.mn/Math.max(1,pd.n))+" – "+lFm(pd.mx/Math.max(1,pd.n))])])]);
+ body.appendChild(over);body.appendChild(lTimeline(m));
+ var g=el("div",{class:"lr-fg"});m.F.slice().sort(function(a,b){return a.exam<b.exam?-1:a.exam>b.exam?1:0;}).forEach(function(f){g.appendChild(lFachCard(m,f));});body.appendChild(g);}
+
+/* --- Plan laden, prüfen, verwalten --- */
+function lernValidate(j){var E=[],W=[],sub={};
+ if(!j||typeof j!=="object"||Array.isArray(j))return {ok:false,errors:["Die Datei enthält keinen Plan."],warn:[]};
+ if(j.format!=="weg-lernplan")E.push("Das ist keine Lernplan-Datei (Feld „format“ fehlt oder ist falsch).");
+ if(j.v!==1)E.push("Formatversion "+j.v+" wird von dieser App nicht gelesen (erwartet: 1).");
+ if(typeof j.id!=="string"||!j.id)E.push("Feld „id“ fehlt.");
+ if(!lOk(j.created))E.push("Feld „created“ ist kein Datum (JJJJ-MM-TT).");
+ var subs=[];
+ if(!Array.isArray(j.subjects)||!j.subjects.length||j.subjects.length>10)E.push("„subjects“ muss 1 bis 10 Fächer enthalten.");
+ else j.subjects.forEach(function(s,i){var n="Fach "+(i+1);
+  if(!s||typeof s.id!=="string"||!/^[A-Za-z0-9_-]{1,24}$/.test(s.id)){E.push(n+": ungültige id");return;}
+  if(sub[s.id]){E.push(n+": id doppelt ("+s.id+")");return;}
+  if(!s.name||typeof s.name!=="string")E.push(n+": name fehlt");if(!lOk(s.exam))E.push(n+" ("+s.id+"): Klausurdatum ungültig");
+  var o={id:s.id,name:String(s.name||s.id).slice(0,60),kurz:String(s.kurz||String(s.name||s.id).slice(0,3).toUpperCase()).slice(0,6),c:(s.c|0),exam:s.exam,examTime:/^\d{1,2}:\d{2}$/.test(s.examTime||"")?s.examTime:"",examDur:(s.examDur|0),w:(+s.w||3)};
+  if(lOk(s.exam)){o.pflichtBis=lOk(s.pflichtBis)?s.pflichtBis:lAdd(s.exam,-4);o.fenster=lOk(s.fenster)?s.fenster:lAdd(s.exam,-21);}
+  sub[s.id]=o;subs.push(o);});
+ var tasks=[],seen={};
+ if(!Array.isArray(j.tasks)||!j.tasks.length)E.push("„tasks“ ist leer.");else if(j.tasks.length>3000)E.push("Mehr als 3000 Aufgaben.");
+ else j.tasks.forEach(function(t,i){if(E.length>=14)return;var n="Aufgabe "+(i+1)+(t&&t.id?" ("+t.id+")":"");
+  if(!t||typeof t.id!=="string"||!/^[A-Za-z0-9_.-]{1,48}$/.test(t.id)){E.push(n+": id fehlt oder enthält unerlaubte Zeichen (erlaubt: Buchstaben, Ziffern, _ . -)");return;}
+  if(seen[t.id]){E.push(n+": id doppelt");return;}seen[t.id]=1;
+  if(!sub[t.f]){E.push(n+": Fach „"+t.f+"“ ist nicht definiert");return;}
+  if(!lOk(t.d)){E.push(n+": Datum ungültig");return;}
+  var mm=t.m|0;if(mm<5||mm>600){E.push(n+": Dauer muss 5 bis 600 Minuten sein");return;}
+  if(!t.t||typeof t.t!=="string"){E.push(n+": Titel fehlt");return;}
+  var ty=LTY[t.ty]?t.ty:"ma",k=t.k==="K"?"K":"P";
+  if(lOk(sub[t.f].exam)){if(t.d>=sub[t.f].exam)W.push(n+" liegt am oder nach dem Klausurtag.");else if(k==="P"&&t.d>sub[t.f].pflichtBis)W.push(n+" (Pflicht) liegt nach dem Pflicht-Stichtag.");}
+  tasks.push({id:t.id,f:t.f,d:t.d,k:k,ty:ty,m:mm,t:t.t.slice(0,200),r:typeof t.r==="string"?t.r.slice(0,200):""});});
+ var blocks=[];(Array.isArray(j.blocks)?j.blocks:[]).forEach(function(b,i){if(b&&lOk(b.from)&&lOk(b.to)&&b.from<=b.to)blocks.push({from:b.from,to:b.to,f:Math.max(0,Math.min(1,+b.f||0)),label:String(b.label||"").slice(0,60)});else E.push("Sperrzeit "+(i+1)+": ungültig");});
+ if(E.length)return {ok:false,errors:E.slice(0,12),warn:W};
+ var dates=tasks.map(function(t){return t.d;}).concat(subs.map(function(s){return s.exam;})).sort();
+ var prm=j.params&&typeof j.params==="object"?j.params:{},pp={dayMax:Math.max(60,Math.min(900,prm.dayMax|0||420)),avgMax:prm.avgMax|0||360,puffer:prm.puffer|0||3,fenster:prm.fenster|0||21,maxFaecher:prm.maxFaecher|0||2,rueckHinweis:prm.rueckHinweis|0||360,ruhetage:Array.isArray(prm.ruhetage)?prm.ruhetage.filter(function(x){return LWT.indexOf(x)>=0;}):[],pflichtAnteil:+prm.pflichtAnteil||0};
+ var plan={format:"weg-lernplan",v:1,id:j.id,created:j.created,title:String(j.title||"Klausurenphase").slice(0,80),from:lOk(j.from)?j.from:dates[0],to:lOk(j.to)?j.to:dates[dates.length-1],params:pp,subjects:subs,blocks:blocks,warnings:(Array.isArray(j.warnings)?j.warnings:[]).map(function(x){return String(x).slice(0,200);}).slice(0,10),tasks:tasks};
+ return {ok:true,plan:plan,warn:W.slice(0,8),errors:[]};}
+function lDiffPlans(oldP,newP){if(!oldP)return null;var o={},n={},L=LS(),rs=L.reset||0,r={neu:0,weg:0,versch:0,gaend:0,bleibt:0};
+ oldP.tasks.forEach(function(t){o[t.id]=t;});newP.tasks.forEach(function(t){n[t.id]=t;});
+ Object.keys(n).forEach(function(id){var e=L.done[id];if(e&&e.on&&(e.t||0)>rs)r.bleibt++;if(!o[id])r.neu++;else{var a=o[id],b=n[id];if(a.d!==b.d)r.versch++;else if(a.m!==b.m||a.t!==b.t||a.k!==b.k)r.gaend++;}});
+ Object.keys(o).forEach(function(id){if(!n[id])r.weg++;});return r;}
+function lernReadFile(f){if(!f)return;if(f.size>2e6){lErr=["Die Datei ist größer als 2 MB und kein Lernplan."];lPend=null;render();return;}
+ f.text().then(function(t){var j;try{j=JSON.parse(t);}catch(e){lErr=["Die Datei ist kein gültiges JSON: "+e.message];lPend=null;render();return;}
+  var v=lernValidate(j);if(!v.ok){lErr=v.errors;lPend=null;render();return;}
+  lErr=[];var L=LS();lPend={plan:v.plan,warn:v.warn,diff:lDiffPlans(L.plan,v.plan),older:!!(L.plan&&v.plan.created<L.plan.created)};lTab="plan";render();window.scrollTo(0,0);}).catch(function(){lErr=["Die Datei konnte nicht gelesen werden."];lPend=null;render();});}
+function lPrevSave(){var L=LS();if(!L.plan)return;try{localStorage.setItem("weg-lern-prev",JSON.stringify({plan:L.plan,planUpd:L.planUpd,done:L.done,sa:L.sa,notes:L.notes,at:Date.now()}));}catch(e){}}
+function lPrevGet(){try{var p=JSON.parse(localStorage.getItem("weg-lern-prev")||"null");return p&&p.plan?p:null;}catch(e){return null;}}
+function lernApply(){if(!lPend)return;var L=LS(),np=lPend.plan,wasDemo=!L.plan;lPrevSave();if(wasDemo)L.notes=[];
+ Object.keys(L.done).forEach(function(k){if(k.indexOf("demo-")===0)delete L.done[k];});L.sa=L.sa.filter(function(s){return String(s.f).indexOf("demo-")!==0;});
+ L.plan=np;L.planUpd=Date.now();lPend=null;lErr=[];lTab="heute";lDayV=null;lWeekV=null;lMonV=null;msg="Lernplan „"+np.title+"“ geladen.";commit();window.scrollTo(0,0);}
+function lernDelete(){var L=LS();if(!L.plan)return;lPrevSave();var now=Date.now();L.plan=null;L.planUpd=now;L.reset=now;L.done={};L.sa=[];L.notes=[];lArm="";lPend=null;msg="Plan gelöscht. Die Beispielansicht ist wieder aktiv.";commit();}
+function lernRestore(){var pv=lPrevGet();if(!pv)return;var L=LS(),now=Date.now(),cur=L.plan?{plan:L.plan,planUpd:L.planUpd,done:L.done,sa:L.sa,notes:L.notes,at:now}:null;
+ L.plan=pv.plan;L.planUpd=now;L.done={};Object.keys(pv.done||{}).forEach(function(k){var e=pv.done[k];L.done[k]={t:now,on:e.on,d:e.d};});
+ L.sa=(pv.sa||[]).map(function(s){return Object.assign({},s,{upd:now});});L.notes=(pv.notes||[]).map(function(s){return Object.assign({},s,{upd:now});});
+ try{if(cur)localStorage.setItem("weg-lern-prev",JSON.stringify(cur));else localStorage.removeItem("weg-lern-prev");}catch(e){}
+ lPend=null;msg="Vorheriger Stand wiederhergestellt.";commit();}
+function lDemoReset(){var L=LS();Object.keys(L.done).forEach(function(k){if(k.indexOf("demo-")===0)delete L.done[k];});L.sa=L.sa.filter(function(s){return String(s.f).indexOf("demo-")!==0;});L.notes=L.notes.filter(function(s){return s.id.indexOf("dn-")!==0;});commit();}
+function lStand(m){var t=m.tot,o=[],L=LS();
+ o.push("LERNSTAND "+lDY(m.today)+(m.demo?" (Beispielplan, erfundene Daten)":"")+" · Plan „"+(m.plan.title||"")+"“ (id "+m.plan.id+", erstellt "+lDY(m.plan.created)+")");
+ o.push("Klausurenphase-Schalter: "+(L.on?"an":"aus"));
+ o.push("Gesamt: Pflicht "+lPct(t.pD,t.pT)+" % ("+lFm(t.pD)+" von "+lFm(t.pT)+"), Soll bis gestern "+lPct(t.soll,t.pT)+" %, Rückstand "+lFm(t.rueck)+", Kür "+lFm(t.kD)+" von "+lFm(t.kT));
+ m.F.forEach(function(f){var sa=[];Object.keys(m.sa).forEach(function(id){if(m.sa[id].f===f.id)sa.push(m.sa[id]);});sa.sort(function(a,b){return a.d<b.d?-1:1;});
+  o.push(f.kurz+" "+f.name+" · Klausur "+lDY(f.exam)+" · Pflicht "+lPct(f.pD,f.pT)+" % ("+lFm(f.pD)+"/"+lFm(f.pT)+"), Kür "+lFm(f.kD)+"/"+lFm(f.kT)+", Rückstand "+lFm(f.rueck)+" · Selbsteinschätzung (alt→neu): "+(sa.slice(-8).map(function(s){return s.v;}).join(",")||"–"));});
+ var rue=m.T.filter(function(x){return x.k==="P"&&x.d<m.today&&!x.dn&&x.f.exam>m.today;});
+ o.push("Offener Rückstand (Pflicht, geplanter Tag): "+(rue.map(function(x){return x.id+" ("+lDK(x.d)+")";}).join(", ")||"keiner"));
+ var dn=[];m.F.forEach(function(f){var ids=m.T.filter(function(x){return x.f===f&&x.dn;}).map(function(x){return x.id.indexOf(f.id+"-")===0?x.id.slice(f.id.length+1):x.id;});if(ids.length)dn.push(f.kurz+": "+ids.join(", "));});
+ o.push("Erledigt (Kennungen): "+(dn.join(" | ")||"noch nichts"));
+ var nt=L.notes.filter(function(s){return (s.upd||0)>(L.reset||0)&&s.n&&s.d>=lAdd(m.today,-7);}).sort(function(a,b){return a.d<b.d?-1:1;});
+ if(nt.length)o.push("Notizen (7 Tage): "+nt.map(function(s){return lDK(s.d)+" „"+s.n+"“";}).join(" · "));
+ o.push("Änderungswünsche: (hier ergänzen)");return o.join("\n");}
+function lCopy(t){function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(fb);return;}}catch(e){}fb();}
+var lFileIn=(function(){var i=document.createElement("input");i.type="file";i.accept=".json,.txt,application/json,text/plain";i.hidden=true;i.addEventListener("change",function(){var f=i.files[0];i.value="";lernReadFile(f);});document.body.appendChild(i);return i;})();
+function lRow(a,b){return el("div",{class:"lr-kv"},[el("span",{class:"lr-mute"},[a]),el("span",{},[b])]);}
+function tabPlan(body,m){var L=LS(),pd=lPlanDays(m),nP=0,nK=0;m.T.forEach(function(x){if(x.k==="P")nP++;else nK++;});
+ body.appendChild(el("div",{class:"lr-card"},[el("div",{class:"lr-row2"},[el("div",{},[el("strong",{},["Klausurenphase"]),el("p",{class:"lr-mute lr-p0"},[L.on?"An: Auf der Startseite erscheint der Lernbalken mit der großen Schaltfläche.":"Aus: Der Lernbalken ist auf der Startseite ausgeblendet."])]),lSwitch(L.on,function(){lSetOn(!L.on);})])]));
+ if(lErr.length){var ec=el("div",{class:"lr-card lr-bad"},[el("strong",{},["Die Datei konnte nicht geladen werden"])]);ec.appendChild(el("ul",{class:"lr-ul"},lErr.map(function(e){return el("li",{},[e]);})));body.appendChild(ec);}
+ if(lPend){var p=lPend.plan,d=lPend.diff,pc=el("div",{class:"lr-card lr-pend"},[el("strong",{},["Neuer Plan: "+p.title]),el("p",{class:"lr-mute lr-p0"},["erstellt "+lDY(p.created)+" · "+lDK(p.from)+"–"+lDK(p.to)+p.to.slice(0,4)+" · "+p.subjects.length+" Fächer · "+p.tasks.length+" Aufgaben"])]);
+  pc.appendChild(el("div",{class:"lr-chips"},p.subjects.map(function(s){return el("span",{class:"lr-fchip",style:"--c:"+LFC[(s.c%LFC.length+LFC.length)%LFC.length]},[s.kurz+" · "+lDK(s.exam)]);})));
+  if(d)pc.appendChild(el("p",{class:"lr-p0"},["Im Vergleich zum geladenen Plan: "+d.neu+" neu, "+d.versch+" verschoben, "+d.gaend+" geändert, "+d.weg+" entfallen. "+d.bleibt+" erledigte Aufgaben bleiben erledigt."]));
+  else pc.appendChild(el("p",{class:"lr-p0"},["Es ist noch kein eigener Plan geladen. Die Beispieldaten werden ersetzt."]));
+  if(lPend.older)pc.appendChild(el("p",{class:"lr-p0 lr-badt"},["Achtung: Diese Datei ist älter als der geladene Plan."]));
+  lPend.warn.forEach(function(w){pc.appendChild(el("p",{class:"lr-mute lr-p0"},["Hinweis: "+w]));});
+  pc.appendChild(el("div",{class:"lr-btns"},[el("button",{type:"button",class:"lr-btn pri",onclick:lernApply},["Plan übernehmen"]),el("button",{type:"button",class:"lr-btn",onclick:function(){lPend=null;render();}},["Abbrechen"])]));body.appendChild(pc);}
+ var ic=el("div",{class:"lr-card"},[el("h2",{},["Aktueller Plan"])]);
+ ic.appendChild(lRow("Quelle",m.demo?"Beispielplan (erfundene Daten)":"lernplan.json · geladen "+new Date(L.planUpd).toLocaleDateString("de-DE")));
+ ic.appendChild(lRow("Titel",m.plan.title||"–"));ic.appendChild(lRow("Zeitraum",lDY(m.from)+" – "+lDY(m.to)+" ("+pd.n+" Tage)"));
+ ic.appendChild(lRow("Fächer",m.F.length+": "+m.F.map(function(f){return f.kurz;}).join(", ")));
+ ic.appendChild(lRow("Aufgaben",m.T.length+" ("+nP+" Pflicht, "+nK+" Kür)"));
+ ic.appendChild(lRow("Lernzeit",lFm(m.tot.pT)+" Pflicht, "+lFm(m.tot.kT)+" Kür"));
+ ic.appendChild(lRow("Ø pro Tag",lFm(pd.mn/Math.max(1,pd.n))+" Minimum, "+lFm(pd.mx/Math.max(1,pd.n))+" Maximum"));
+ var pr=m.plan.params||{};ic.appendChild(lRow("Regeln","Pflicht spätestens "+((pr.puffer||3)+1)+" Tage vor jeder Klausur fertig · höchstens "+(pr.maxFaecher||2)+" Fächer pro Tag · Vorrang in den "+(pr.fenster||21)+" Tagen vor der Klausur · Ø Maximum höchstens "+lFm(pr.avgMax||360)));
+ (m.plan.warnings||[]).forEach(function(w){ic.appendChild(el("p",{class:"lr-warnl"},["Planer-Hinweis: "+w]));});body.appendChild(ic);
+ var ac=el("div",{class:"lr-card"},[el("h2",{},["Plan verwalten"])]),bt=el("div",{class:"lr-btns v"});
+ bt.appendChild(el("button",{type:"button",class:"lr-btn pri",onclick:function(){lFileIn.click();}},["lernplan.json laden"]));
+ bt.appendChild(el("button",{type:"button",class:"lr-btn",onclick:function(){lCopyTxt=lStand(m);lCopy(lCopyTxt);msg="Stand kopiert. Füge ihn im Chat ein, wenn du den Plan neu berechnen lassen willst.";render();}},["Stand kopieren (für Neuplanung)"]));
+ var pv=lPrevGet();bt.appendChild(el("button",{type:"button",class:"lr-btn",disabled:!pv,onclick:lernRestore},["Vorherigen Stand wiederherstellen"+(pv?" ("+lDK(pv.plan.created)+")":"")]));
+ bt.appendChild(el("button",{type:"button",class:"lr-btn dng",disabled:m.demo,onclick:function(){if(lArm==="del")lernDelete();else{lArm="del";render();}}},[lArm==="del"?"Wirklich löschen? Fortschritt geht verloren":"Plan löschen (zurück zur Beispielansicht)"]));
+ ac.appendChild(bt);
+ if(lCopyTxt){var ta=el("textarea",{class:"lr-ta",rows:"8",readonly:true,"aria-label":"Kopierter Stand"});ta.value=lCopyTxt;ac.appendChild(ta);}
+ body.appendChild(ac);
+ if(m.demo){var dc=el("div",{class:"lr-card"},[el("h2",{},["Beispielansicht justieren"]),el("p",{class:"lr-mute lr-p0"},["Beispieldatum: "+lDL(m.today)+" (Tag "+(lDiff(m.from,m.today)+1)+" von "+pd.n+"). Alles Erledigte und alle Einschätzungen im Beispiel sind simuliert."])]);
+  var db=el("div",{class:"lr-btns"});[["−7",-7],["−1",-1],["+1",1],["+7",7]].forEach(function(z){db.appendChild(el("button",{type:"button",class:"lr-btn",onclick:function(){demoOff+=z[1];lDayV=null;render();}},[z[0]+" Tage"]));});
+  db.appendChild(el("button",{type:"button",class:"lr-btn",onclick:function(){demoOff=0;lDayV=null;render();}},["heute"]));db.appendChild(el("button",{type:"button",class:"lr-btn",onclick:lDemoReset},["Eigene Häkchen zurücksetzen"]));dc.appendChild(db);body.appendChild(dc);}}
+
+/* --- Hauptansicht und Startseite --- */
+function lernView(app){try{lernView0(app);}catch(e){try{console.error(e);}catch(_){}app.replaceChildren();
+ app.appendChild(el("div",{class:"lr"},[el("div",{class:"lr-card lr-bad"},[el("strong",{},["Der Lernbereich konnte nicht angezeigt werden."]),el("p",{class:"lr-p0"},[String(e&&e.message||e)]),
+  el("div",{class:"lr-btns"},[el("button",{type:"button",class:"lr-btn pri",onclick:function(){lernOpen=false;go([]);}},["Zurück"]),el("button",{type:"button",class:"lr-btn dng",onclick:function(){var L=LS(),now=Date.now();L.plan=null;L.planUpd=now;L.reset=now;L.done={};L.sa=[];L.notes=[];commit();}},["Lernplan verwerfen"])])])]));}}
+function lernView0(app){var m=LM(),w=el("div",{class:"lr"}),body=el("div",{class:"lr-body"});
+ w.appendChild(lHead(m));if(m.demo)w.appendChild(lDemoBanner());w.appendChild(lTabs());
+ ({heute:tabHeute,woche:tabWoche,monat:tabMonat,faecher:tabFaecher,plan:tabPlan})[lTab](body,m);w.appendChild(body);app.appendChild(w);}
+function lernCard(){try{return lernCard0();}catch(e){try{console.error(e);}catch(_){}return null;}}
+function lernCard0(){var L=LS();if(!L.on)return null;var m=LM(),t=m.tot,pct=t.pT?t.pD/t.pT:0,soll=t.pT?t.soll/t.pT:0,nx=lNextExam(m),i=lInfo(m,m.today),line2,line3;
+ if(m.today<m.from)line2="Start in "+lDiff(m.today,m.from)+" Tagen ("+lDL(m.from)+")";
+ else line2=nx?"Nächste Klausur: "+nx.name+", "+lDL(nx.exam)+" (in "+lDiff(m.today,nx.exam)+" Tagen)":"Alle Klausuren sind geschrieben.";
+ line3=i.max||i.dp||i.dk?"Heute "+lFm(i.dp+i.dk)+" · Minimum "+lFm(i.min)+" · Maximum "+lFm(i.max):"Heute ist nichts geplant.";
+ var c=el("div",{class:"lrc"},[el("div",{class:"lrc-h"},[el("strong",{},["Klausurenphase"]),m.demo?el("span",{class:"lr-tag"},["Beispiel"]):null]),lBar(pct,soll),
+  el("div",{class:"lrc-n"},[el("span",{},[Math.round(pct*100)+" % Pflichtprogramm"]),el("span",{class:"lr-mute"},["Soll "+Math.round(soll*100)+" %"])]),
+  el("div",{class:"lrc-l"},[line2]),el("div",{class:"lrc-l"},[line3])]);
+ if(t.rueck>0)c.appendChild(el("div",{class:"lrc-l lrc-r"},["Rückstand "+lFm(t.rueck)]));
+ var hr=new Date().getHours(),miss=m.F.filter(function(f){return m.T.some(function(x){return x.f===f&&x.dn&&x.dn.d===m.today;})&&!m.sa["sa-"+m.today+"-"+f.id];});
+ if(hr>=17&&miss.length)c.appendChild(el("div",{class:"lrc-l lrc-a"},["Tagesabschluss offen: "+miss.map(function(f){return f.kurz;}).join(", ")]));
+ c.appendChild(el("button",{type:"button",class:"lrc-go",onclick:lOpenArea},["Lernbereich öffnen"]));return c;}
+document.getElementById("lernbtn").addEventListener("click",lOpenArea);
+/*LERN-JS-END*/
 var WIDE=window.matchMedia("(min-width:1200px)");
 if(WIDE.addEventListener)WIDE.addEventListener("change",function(){render();});
 function render(){
@@ -469,8 +1098,8 @@ function render(){
  var fk=keep()||(af?{k:af}:null);af=null;var app=document.getElementById("app"),sh=document.getElementById("shop");
  if(sh.parentNode!==document.querySelector(".side"))document.querySelector(".side").appendChild(sh);
  app.replaceChildren();
- if(nav.length)path(app);else root(app);
- if(!WIDE.matches){var pl=document.getElementById("plist");if(pl&&!nav.length)app.insertBefore(sh,pl);else app.appendChild(sh);}
+ document.body.classList.toggle("lern-open",!!lernOpen);if(lernOpen)lernView(app);else if(nav.length)path(app);else root(app);
+ if(!WIDE.matches&&!lernOpen){var pl=document.getElementById("plist");if(pl&&!nav.length)app.insertBefore(sh,pl);else app.appendChild(sh);}
  renderDaily();renderShop();restore(fk);
 }
 var CLIENT_ID="922608704073-lv2jnan8fjohrlp29fknpf0k0gke7al7.apps.googleusercontent.com",tok=null,tokExp=0,tc=null,busy=false,timer=null,fid=null;
@@ -491,7 +1120,7 @@ function mergeList(a,b,del){var m={},out=[];b.forEach(function(x){m[x.id]=x;});
  b.forEach(function(y){if(m[y.id])out.push(y);});
  return out.filter(function(x){return !(del[x.id]&&del[x.id]>(x.upd||0));});}
 function mergeState(a,b){var d=Object.assign({},a.deleted||{});var bd=b.deleted||{};for(var k in bd)d[k]=Math.max(d[k]||0,bd[k]);
- return Object.assign({},b,a,{v:Math.max(a.v||1,b.v||1),deleted:d,items:fillIn(a.items,mergeList(a.items||[],b.items||[],d)),prints:fillIn(a.prints,mergeList(a.prints||[],b.prints||[],d)),daily:fillIn(a.daily,mergeList(a.daily||[],b.daily||[],d)),shop:fillIn(a.shop,mergeList(a.shop||[],b.shop||[],d)),sites:fillIn(a.sites,mergeList(a.sites||[],b.sites||[],d)),dlog:unionUpd(a.dlog,b.dlog),dhab:unionUpd(a.dhab,b.dhab),dstreak:(((b.dstreak&&b.dstreak.upd)||0)>((a.dstreak&&a.dstreak.upd)||0))?b.dstreak:a.dstreak,log:(function(){var m={};(a.log||[]).concat(b.log||[]).forEach(function(l){m[l.id]=l;});return Object.keys(m).map(function(k){return m[k];});})()});}
+ return Object.assign({},b,a,{v:Math.max(a.v||1,b.v||1),deleted:d,items:fillIn(a.items,mergeList(a.items||[],b.items||[],d)),prints:fillIn(a.prints,mergeList(a.prints||[],b.prints||[],d)),daily:fillIn(a.daily,mergeList(a.daily||[],b.daily||[],d)),shop:fillIn(a.shop,mergeList(a.shop||[],b.shop||[],d)),sites:fillIn(a.sites,mergeList(a.sites||[],b.sites||[],d)),dlog:unionUpd(a.dlog,b.dlog),dhab:unionUpd(a.dhab,b.dhab),learn:mergeLearn(a.learn,b.learn),dstreak:(((b.dstreak&&b.dstreak.upd)||0)>((a.dstreak&&a.dstreak.upd)||0))?b.dstreak:a.dstreak,log:(function(){var m={};(a.log||[]).concat(b.log||[]).forEach(function(l){m[l.id]=l;});return Object.keys(m).map(function(k){return m[k];});})()});}
 function gf(url,o){o=o||{};o.headers=Object.assign({Authorization:"Bearer "+tok},o.headers||{});
  return fetch(url,o).then(function(r){if(r.status===401)tokExp=0;if(!r.ok)throw new Error("HTTP "+r.status);return r;});}
 var API="https://www.googleapis.com/";
